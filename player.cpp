@@ -49,19 +49,20 @@ void Player::update(float dt, sf::FloatRect box, float speedMul) {
     shape.move(velocity * dt);
 
     auto pos = shape.getPosition();
+    const sf::Vector2f sz = shape.getSize();   // the real size: smaller after Shrink
     bool wall = false;
     if (wrap) {
-        const float minX = box.position.x, maxX = box.position.x + box.size.x - 10.f;
-        const float minY = box.position.y, maxY = box.position.y + box.size.y - 10.f;
+        const float minX = box.position.x, maxX = box.position.x + box.size.x - sz.x;
+        const float minY = box.position.y, maxY = box.position.y + box.size.y - sz.y;
         if (pos.x < minX) { pos.x = maxX; wall = true; }
         else if (pos.x > maxX) { pos.x = minX; wall = true; }
         if (pos.y < minY) { pos.y = maxY; wall = true; }
         else if (pos.y > maxY) { pos.y = minY; wall = true; }
     }
     else if (pos.x < box.position.x) { pos.x = box.position.x;                     wall = true; velocity.x = 0.f; }
-    if (!wrap && pos.x > box.position.x + box.size.x - 10.f) { pos.x = box.position.x + box.size.x - 10.f; wall = true; velocity.x = 0.f; }
+    if (!wrap && pos.x > box.position.x + box.size.x - sz.x) { pos.x = box.position.x + box.size.x - sz.x; wall = true; velocity.x = 0.f; }
     if (!wrap && pos.y < box.position.y) { pos.y = box.position.y;                     wall = true; velocity.y = 0.f; }
-    if (!wrap && pos.y > box.position.y + box.size.y - 10.f) { pos.y = box.position.y + box.size.y - 10.f; wall = true; velocity.y = 0.f; }
+    if (!wrap && pos.y > box.position.y + box.size.y - sz.y) { pos.y = box.position.y + box.size.y - sz.y; wall = true; velocity.y = 0.f; }
     if (wall) damage(1);
     shape.setPosition(pos);
 
@@ -83,4 +84,4 @@ void Player::damage(int d) {
 }
 
 sf::FloatRect Player::getBounds() { return shape.getGlobalBounds(); }
-sf::Vector2f  Player::getCenter() { return shape.getPosition() + sf::Vector2f(5.f, 5.f); }
+sf::Vector2f  Player::getCenter() { return shape.getPosition() + shape.getSize() * 0.5f; }   // the true centre, also when shrunk

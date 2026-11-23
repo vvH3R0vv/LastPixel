@@ -588,8 +588,8 @@ void Game::update(float dt) {
         if (sl > 1.f) steer /= sl;
         player.shape.move(steer * ATTRACT_SPEED * slowMul * phaseSpeed * dt);
         sf::Vector2f p = player.shape.getPosition();
-        p.x = std::clamp(p.x, box.position.x, box.position.x + box.size.x - 10.f);
-        p.y = std::clamp(p.y, box.position.y, box.position.y + box.size.y - 10.f);
+        p.x = std::clamp(p.x, box.position.x, box.position.x + box.size.x - player.shape.getSize().x);
+        p.y = std::clamp(p.y, box.position.y, box.position.y + box.size.y - player.shape.getSize().y);
         player.shape.setPosition(p);
     }
     else player.update(dt, box, slowMul * momentumMul * phaseSpeed);
