@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-subbuild/CMakeFiles/ogg-populate"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-subbuild/CMakeFiles/0b2eb1e4ea101910d25ef4fb3a8061c4/ogg-populate.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-subbuild/CMakeFiles/e3277ca73e598b1ac387531295adec95/ogg-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-subbuild/CMakeFiles/b99b7f09935e3d1241f92b33555f4d2a/ogg-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-subbuild/CMakeFiles/b99b7f09935e3d1241f92b33555f4d2a/ogg-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-subbuild/CMakeFiles/b99b7f09935e3d1241f92b33555f4d2a/ogg-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-subbuild/CMakeFiles/b99b7f09935e3d1241f92b33555f4d2a/ogg-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-subbuild/CMakeFiles/b99b7f09935e3d1241f92b33555f4d2a/ogg-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-subbuild/CMakeFiles/b99b7f09935e3d1241f92b33555f4d2a/ogg-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-subbuild/CMakeFiles/b99b7f09935e3d1241f92b33555f4d2a/ogg-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-subbuild/CMakeFiles/b99b7f09935e3d1241f92b33555f4d2a/ogg-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"ogg-populate"
+		],
+		"name" : "ogg-populate"
+	}
+}

@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\freetype-subbuild\CMakeFiles\7a2761956a505bc289f9fc26e98ccc10\freetype-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\freetype-subbuild\CMakeFiles\7a2761956a505bc289f9fc26e98ccc10\freetype-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\freetype-subbuild\CMakeFiles\7a2761956a505bc289f9fc26e98ccc10\freetype-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\freetype-subbuild\CMakeFiles\7a2761956a505bc289f9fc26e98ccc10\freetype-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\freetype-subbuild\CMakeFiles\7a2761956a505bc289f9fc26e98ccc10\freetype-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\freetype-subbuild\CMakeFiles\7a2761956a505bc289f9fc26e98ccc10\freetype-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\freetype-subbuild\CMakeFiles\7a2761956a505bc289f9fc26e98ccc10\freetype-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\freetype-subbuild\CMakeFiles\7a2761956a505bc289f9fc26e98ccc10\freetype-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\freetype-subbuild\CMakeFiles\037ea60e6cc559d5c61c3ddf3dec57f5\freetype-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\freetype-subbuild\CMakeFiles\3dbe010bdad4657dbd05607a79a0b4b1\freetype-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\freetype-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\freetype-subbuild\CMakeFiles\freetype-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{929DC9CF-8D04-3039-9533-5C6493240E2C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,5 @@
+// Embeds the icon, the font and the music inside the exe.
+// Nasa.ttf, try.ogg and LastPixel.ico must sit next to this file when you build.
+1          ICON   "LastPixel.ico"
+NASA_FONT  RCDATA "Nasa.ttf"
+GAME_MUSIC RCDATA "try.ogg"

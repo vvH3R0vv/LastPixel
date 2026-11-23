@@ -1,0 +1,14 @@
+# Target labels
+ sfml-populate
+# Source files and their labels
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/sfml-populate
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/ede372798b5c19585c69fe2cbfa5276f/sfml-populate.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/6537e1115e083dfa31b0fcc8ae459854/sfml-populate-complete.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-build.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-configure.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-download.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-install.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-mkdir.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-patch.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-test.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-update.rule

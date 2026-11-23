@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\ogg-subbuild\CMakeFiles\b99b7f09935e3d1241f92b33555f4d2a\ogg-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\ogg-subbuild\CMakeFiles\b99b7f09935e3d1241f92b33555f4d2a\ogg-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\ogg-subbuild\CMakeFiles\b99b7f09935e3d1241f92b33555f4d2a\ogg-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\ogg-subbuild\CMakeFiles\b99b7f09935e3d1241f92b33555f4d2a\ogg-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\ogg-subbuild\CMakeFiles\b99b7f09935e3d1241f92b33555f4d2a\ogg-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\ogg-subbuild\CMakeFiles\b99b7f09935e3d1241f92b33555f4d2a\ogg-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\ogg-subbuild\CMakeFiles\b99b7f09935e3d1241f92b33555f4d2a\ogg-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\ogg-subbuild\CMakeFiles\b99b7f09935e3d1241f92b33555f4d2a\ogg-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\ogg-subbuild\CMakeFiles\e3277ca73e598b1ac387531295adec95\ogg-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\ogg-subbuild\CMakeFiles\0b2eb1e4ea101910d25ef4fb3a8061c4\ogg-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\ogg-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\ogg-subbuild\CMakeFiles\ogg-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{9251A13E-4CDA-3ADD-864B-1F9BA3FCECAA}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

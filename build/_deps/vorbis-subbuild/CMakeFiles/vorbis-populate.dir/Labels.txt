@@ -1,0 +1,14 @@
+# Target labels
+ vorbis-populate
+# Source files and their labels
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/vorbis-subbuild/CMakeFiles/vorbis-populate
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/vorbis-subbuild/CMakeFiles/f3af4cfba8aff40412da56e08510c510/vorbis-populate.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/vorbis-subbuild/CMakeFiles/4169765472afc7e55504650b0c0c7f14/vorbis-populate-complete.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/vorbis-subbuild/CMakeFiles/1ee128651f803812c9c0364df78c793b/vorbis-populate-build.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/vorbis-subbuild/CMakeFiles/1ee128651f803812c9c0364df78c793b/vorbis-populate-configure.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/vorbis-subbuild/CMakeFiles/1ee128651f803812c9c0364df78c793b/vorbis-populate-download.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/vorbis-subbuild/CMakeFiles/1ee128651f803812c9c0364df78c793b/vorbis-populate-install.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/vorbis-subbuild/CMakeFiles/1ee128651f803812c9c0364df78c793b/vorbis-populate-mkdir.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/vorbis-subbuild/CMakeFiles/1ee128651f803812c9c0364df78c793b/vorbis-populate-patch.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/vorbis-subbuild/CMakeFiles/1ee128651f803812c9c0364df78c793b/vorbis-populate-test.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/vorbis-subbuild/CMakeFiles/1ee128651f803812c9c0364df78c793b/vorbis-populate-update.rule

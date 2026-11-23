@@ -1,0 +1,14 @@
+# Target labels
+ freetype-populate
+# Source files and their labels
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/freetype-subbuild/CMakeFiles/freetype-populate
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/freetype-subbuild/CMakeFiles/3dbe010bdad4657dbd05607a79a0b4b1/freetype-populate.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/freetype-subbuild/CMakeFiles/037ea60e6cc559d5c61c3ddf3dec57f5/freetype-populate-complete.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/freetype-subbuild/CMakeFiles/7a2761956a505bc289f9fc26e98ccc10/freetype-populate-build.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/freetype-subbuild/CMakeFiles/7a2761956a505bc289f9fc26e98ccc10/freetype-populate-configure.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/freetype-subbuild/CMakeFiles/7a2761956a505bc289f9fc26e98ccc10/freetype-populate-download.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/freetype-subbuild/CMakeFiles/7a2761956a505bc289f9fc26e98ccc10/freetype-populate-install.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/freetype-subbuild/CMakeFiles/7a2761956a505bc289f9fc26e98ccc10/freetype-populate-mkdir.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/freetype-subbuild/CMakeFiles/7a2761956a505bc289f9fc26e98ccc10/freetype-populate-patch.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/freetype-subbuild/CMakeFiles/7a2761956a505bc289f9fc26e98ccc10/freetype-populate-test.rule
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/freetype-subbuild/CMakeFiles/7a2761956a505bc289f9fc26e98ccc10/freetype-populate-update.rule

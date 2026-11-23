@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/sfml-populate"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/ede372798b5c19585c69fe2cbfa5276f/sfml-populate.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/6537e1115e083dfa31b0fcc8ae459854/sfml-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-subbuild/CMakeFiles/f7cf23433f23740e353df62ddabeebb6/sfml-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"sfml-populate"
+		],
+		"name" : "sfml-populate"
+	}
+}
