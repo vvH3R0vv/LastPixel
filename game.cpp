@@ -16,7 +16,7 @@ static void resetRunStats() {
     gGrazeHeals = 0; gMusicVol = 100.f; gMusicPitch = 1.f; gScoreSweep = 0.f; gChargePulse = 0.f;
     gPhaseArrive = 0.f; gLastPhaseI = -1; gOrbParts.clear(); gOrbRings.clear(); gTrail.clear();
     gDeathT = 0.f; gShardsSpawned = false; gShards.clear();
-    gAbsorbTimer = 0.f; gAbsorbCd = 0.f; gAbsorbFlash = 0.f; gHitCount = 0;
+    gAbsorbArmed = false; gAbsorbCd = 0.f; gAbsorbFlash = 0.f; gHitCount = 0;
     for (auto& c : gEventCount) c = 0;   // spawn-event counters restart with every run
     gScoreShown = 0.f; gMilestoneBanner = 0.f; gMilestoneValue = 0;
 }
@@ -488,13 +488,11 @@ void Game::update(float dt) {
 
     // ── Absorb: the next hit inside a short window heals you instead ──────────
     int absorbLvl = upgradeCounts[static_cast<int>(UpgradeID::ABSORB)];
-    if (gAbsorbCd > 0.f)    gAbsorbCd -= dt;
-    if (gAbsorbTimer > 0.f) gAbsorbTimer -= dt;
+    if (gAbsorbCd > 0.f)    gAbsorbCd -= dt;      // the cooldown only runs after a hit was absorbed
     if (gAbsorbFlash > 0.f) gAbsorbFlash -= dt;
-    if (absorbLvl > 0 && gAbsorbTimer <= 0.f && gAbsorbCd <= 0.f &&
+    if (absorbLvl > 0 && !gAbsorbArmed && gAbsorbCd <= 0.f &&
         (keys::down(Act::ACTIVE) || panic)) {
-        gAbsorbTimer = ABSORB_WINDOW[std::min(absorbLvl - 1, 2)];
-        gAbsorbCd = ABSORB_COOLS[std::min(absorbLvl - 1, 2)];
+        gAbsorbArmed = true;   // stays armed until it has absorbed exactly one hit, like the shield
         sfx(SND_SHIELD, 70.f);
     }
 
@@ -777,12 +775,13 @@ void Game::update(float dt) {
     bool isInvincible = dodgeActive || (phaseSightTimer > 0.f) || vanished;
     auto takeDmg = [&](int dmg, const std::string& src, bool flat = false) {
         if (isInvincible) return;
-        if (gAbsorbTimer > 0.f) {   // Absorb: this hit heals you for its damage instead
+        if (gAbsorbArmed) {   // Absorb: this one hit heals you for its damage instead
             const int taken = dmg + ((bulwark && !flat) ? BULWARK_EXTRA_DMG : 0);
             player.hp = std::min(player.maxHp, player.hp + taken);
-            gAbsorbTimer = 0.f;
+            gAbsorbArmed = false;                                           // used up: strictly one hit
+            gAbsorbCd = ABSORB_COOLS[std::min(absorbLvl - 1, 2)];           // the cooldown starts now
             gAbsorbFlash = 0.5f;
-            player.invTime = std::max(player.invTime, BASE_INVULN_TIME);   // the same breathing room as a normal hit
+            player.invTime = std::max(player.invTime, ABSORB_IFRAMES[std::min(absorbLvl - 1, 2)]);   // brief invincibility so nothing else lands at once
             sfx(SND_REGEN, 100.f);
             return;
         }

@@ -96,8 +96,8 @@ inline constexpr float SCATTER_MINI_ORBS[3] = { 1.f * SCATTER_MINI_PER_LEVEL, 2.
 inline constexpr float ATTRACT_ZOOM = 0.55f;   // attract mode: the arena is drawn this much closer (smaller = bigger on screen)
 
 // ── Absorb (active): the next hit inside the window heals you instead ──
-inline constexpr float ABSORB_WINDOW[] = { 1.2f, 1.6f, 2.0f };    // seconds the next hit is absorbed, per level
-inline constexpr float ABSORB_COOLS[] = { 14.f, 11.f, 8.f };      // cooldown per level (s)
+inline constexpr float ABSORB_COOLS[] = { 26.f, 21.f, 16.f };     // cooldown per level (s); it starts when the hit is absorbed
+inline constexpr float ABSORB_IFRAMES[] = { 0.5f, 0.8f, 1.1f };   // invincibility after absorbing, per level (s)
 
 // ── Classic and pacifist ──
 inline constexpr int   CLASSIC_ORB_HEAL = 1;                      // HP an orb heals in classic

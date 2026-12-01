@@ -75,7 +75,8 @@ static ActiveBar activeBarOf(const Game& g) {
         case UpgradeID::CLEAR:       cooldown(gClearCd, CLEAR_CDS[ti], pal::WHITE()); break;
         case UpgradeID::MIRROR:      if (gMirrorTimer > 0.f) running(gMirrorTimer, MIRROR_DUR[ti], pal::CYAN()); else cooldown(gMirrorCd, MIRROR_CDS[ti], pal::CYAN()); break;
         case UpgradeID::VANISH:      if (gVanishTimer > 0.f) running(gVanishTimer, VANISH_DUR[ti], pal::PALE()); else cooldown(gVanishCd, VANISH_CDS[ti], pal::PURPLE()); break;
-        case UpgradeID::ABSORB:      if (gAbsorbTimer > 0.f) running(gAbsorbTimer, ABSORB_WINDOW[ti], pal::GREEN()); else cooldown(gAbsorbCd, ABSORB_COOLS[ti], pal::GREEN()); break;
+        case UpgradeID::ABSORB:      if (gAbsorbArmed) { running(1.f, 1.f, pal::GREEN()); a.note = "ARMED"; }
+                              else cooldown(gAbsorbCd, ABSORB_COOLS[ti], pal::GREEN()); break;
         default: a.has = false; continue;
         }
         break;   // one active ability per run
@@ -435,9 +436,9 @@ void Game::draw(sf::RenderWindow& win, sf::View gameView) {
     }
 
     // ── Absorb: a green frame while the window is open, a ring when a hit was absorbed ──
-    if (!attract && (gAbsorbTimer > 0.f || gAbsorbFlash > 0.f)) {
+    if (!attract && (gAbsorbArmed || gAbsorbFlash > 0.f)) {
         const sf::Vector2f pc = player.getCenter();
-        if (gAbsorbTimer > 0.f) {
+        if (gAbsorbArmed) {
             const float pulse = 0.5f + 0.5f * std::sin(gRunTime * 14.f);
             sf::RectangleShape fr(sf::Vector2f(20.f + 3.f * pulse, 20.f + 3.f * pulse));
             fr.setOrigin(fr.getSize() * 0.5f); fr.setPosition(pc);
@@ -681,7 +682,7 @@ void Game::draw(sf::RenderWindow& win, sf::View gameView) {
             fill.setFillColor(fc);
             win.draw(fill);
             const std::string key = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "] " + ab.name;
-            std::string status = ab.running ? "ACTIVE" : (ab.ready ? (ab.note.empty() ? "READY" : ab.note) : std::to_string(static_cast<int>(std::ceil(ab.left))) + "s");
+            std::string status = ab.running ? (ab.note.empty() ? std::string("ACTIVE") : ab.note) : (ab.ready ? (ab.note.empty() ? "READY" : ab.note) : std::to_string(static_cast<int>(std::ceil(ab.left))) + "s");
             ui::text(win, font, key, BX, ACTIVEBAR_Y - 11.f, 8.f, ab.ready ? ab.col : pal::GREY());
             ui::text(win, font, status, BX + ACTIVEBAR_W, ACTIVEBAR_Y - 11.f, 8.f, ab.ready ? pal::WHITE() : pal::GREY(), 2);
         }
@@ -961,9 +962,9 @@ void Game::draw(sf::RenderWindow& win, sf::View gameView) {
                 st = "x" + std::to_string(gGrazes) + " +" + std::to_string(gGrazeHeals) + "HP"; sc = pal::c(255, 220, 120);
                 break;
             case UpgradeID::ABSORB:
-                if (gAbsorbTimer > 0.f) {
+                if (gAbsorbArmed) {
                     st = "ARMED"; sc = pal::GREEN();
-                    frac = gAbsorbTimer / ABSORB_WINDOW[ti];
+                    frac = 1.f;
                 }
                 else if (gAbsorbCd > 0.f) {
                     st = secs(gAbsorbCd); sc = pal::c(60, 140, 80);

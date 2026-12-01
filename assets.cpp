@@ -1,4 +1,5 @@
 ﻿#include "assets.h"
+#include <algorithm>
 #include <cstdlib>
 #include <filesystem>
 #ifdef _WIN32
@@ -92,6 +93,43 @@ namespace assets {
         }
         catch (...) {}               // if anything fails the game just keeps using the current folder
 #endif
+    }
+
+    std::vector<std::uint8_t> windowIconPixels(unsigned size) {
+        // Geometry in a 100 x 100 box: a very dark purple rounded tile and a pink "LP" that shares one stem
+        // (the P's bowl above, the L's foot below), drawn 1.15x larger and centred.
+        const float SCALE = 1.15f, CX = 54.f, CY = 50.f, RADIUS = 20.f;
+        const int SS = 4;                                   // 4 x 4 samples per pixel (smooth edges)
+        std::vector<std::uint8_t> px(static_cast<std::size_t>(size) * size * 4, 0);
+        for (unsigned py = 0; py < size; ++py)
+            for (unsigned pxl = 0; pxl < size; ++pxl) {
+                float r = 0.f, g = 0.f, b = 0.f, cover = 0.f;
+                for (int sy = 0; sy < SS; ++sy)
+                    for (int sx = 0; sx < SS; ++sx) {
+                        const float u = (pxl + (sx + 0.5f) / SS) / size * 100.f;
+                        const float v = (py + (sy + 0.5f) / SS) / size * 100.f;
+                        const float qx = std::min(std::max(u, RADIUS), 100.f - RADIUS);
+                        const float qy = std::min(std::max(v, RADIUS), 100.f - RADIUS);
+                        if ((u - qx) * (u - qx) + (v - qy) * (v - qy) > RADIUS * RADIUS) continue;   // outside the tile
+                        const float x = (u - 50.f) / SCALE + CX, y = (v - 50.f) / SCALE + CY;
+                        const float d2 = (x - 62.f) * (x - 62.f) + (y - 38.f) * (y - 38.f);
+                        const bool stem = x >= 28.f && x <= 44.f && y >= 20.f && y <= 80.f;
+                        const bool outer = (x >= 44.f && x <= 62.f && y >= 20.f && y <= 56.f) || (x > 62.f && d2 <= 18.f * 18.f);
+                        const bool hole = (x >= 44.f && x <= 62.f && y >= 29.f && y <= 47.f) || (x > 62.f && d2 <= 9.f * 9.f);
+                        const bool foot = x >= 44.f && x <= 80.f && y >= 64.f && y <= 80.f;
+                        const bool letter = stem || (outer && !hole) || foot;
+                        r += letter ? 255.f : 18.f; g += letter ? 80.f : 8.f; b += letter ? 200.f : 36.f;
+                        cover += 1.f;
+                    }
+                std::uint8_t* p = &px[(static_cast<std::size_t>(py) * size + pxl) * 4];
+                if (cover > 0.f) {
+                    p[0] = static_cast<std::uint8_t>(r / cover + 0.5f);
+                    p[1] = static_cast<std::uint8_t>(g / cover + 0.5f);
+                    p[2] = static_cast<std::uint8_t>(b / cover + 0.5f);
+                    p[3] = static_cast<std::uint8_t>(255.f * cover / (SS * SS) + 0.5f);
+                }
+            }
+        return px;
     }
 
 } // namespace assets

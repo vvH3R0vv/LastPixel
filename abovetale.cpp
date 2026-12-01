@@ -41,21 +41,10 @@ int main() {
     sf::RenderWindow window(desktop, "Last Pixel", sf::State::Fullscreen);
     window.setFramerateLimit(60);
 
-    // Window / taskbar icon: pink square cracked by a thin dark diagonal, halves nudged apart
+    // Window / taskbar icon: the LP mark (the same artwork as LastPixel.ico)
     {
-        const unsigned N = 32;
-        const float m = 0.12f, sh = 0.03f;
-        std::vector<std::uint8_t> px(N * N * 4);
-        for (unsigned y = 0; y < N; ++y)
-            for (unsigned x = 0; x < N; ++x) {
-                float u = (x + 0.5f) / N, v = (y + 0.5f) / N;
-                bool a = (u + sh >= m) && (v + sh >= m) && (u + v <= 1.f - 2.f * sh);
-                bool b = (u - sh <= 1.f - m) && (v - sh <= 1.f - m) && (u + v >= 1.f + 2.f * sh);
-                std::uint8_t* p = &px[(y * N + x) * 4];
-                if (a || b) { p[0] = 255; p[1] = 80; p[2] = 200; }
-                else { p[0] = 0;   p[1] = 0;  p[2] = 0; }
-                p[3] = 255;
-            }
+        const unsigned N = 64;
+        const std::vector<std::uint8_t> px = assets::windowIconPixels(N);
         window.setIcon(sf::Vector2u(N, N), px.data());
     }
 

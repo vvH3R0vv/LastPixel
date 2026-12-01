@@ -65,7 +65,7 @@ enum class UpgradeID {
     LAST_FRAME,     // Time slows while one hit from death (cap 3)
     SCAVENGER,      // DISABLED (see UPGRADE_DEFS): orbs never despawn, shrink and give 3/4 value (cap 1)
     GLASS,          // Max HP becomes 5, orbs give 2x charge (cap 1)
-    ABSORB,         // [active] The next hit inside a short window heals you for its damage instead (cap 3)
+    ABSORB,         // [active] Arms a one-hit buffer: the next hit heals you for its damage instead (cap 3)
     COUNT
 };
 inline constexpr int UPGRADE_COUNT = static_cast<int>(UpgradeID::COUNT);

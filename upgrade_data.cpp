@@ -127,9 +127,9 @@ static std::array<UpgradeInfo, UPGRADE_COUNT> buildUpgradeTable() {
     I(UpgradeID::TIME_BUFFER).stats = { { "Slow-down after a hit", BUFFER_DUR, "s" } };
     I(UpgradeID::TIME_BUFFER).notes = {
         "Game runs at " + N(BUFFER_SCALE * 100.f) + "% speed during it" };
-    I(UpgradeID::ABSORB).stats = { { "Window", ABSORB_WINDOW, "s" }, { "Cooldown", ABSORB_COOLS, "s" } };
+    I(UpgradeID::ABSORB).stats = { { "Cooldown after use", ABSORB_COOLS, "s" }, { "Invincible after absorbing", ABSORB_IFRAMES, "s" } };
     I(UpgradeID::ABSORB).notes = {
-        "The next hit inside the window heals you for its damage instead" };
+        "Press to arm it: it stays armed until it absorbs ONE hit, healing you for its damage" };
     return t;
 }
 
