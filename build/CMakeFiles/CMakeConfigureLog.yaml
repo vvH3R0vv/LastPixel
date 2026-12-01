@@ -1226,3 +1226,1478 @@ events:
         Time Elapsed 00:00:02.62
         
       exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "build/_deps/ogg-src/cmake/CheckSizes.cmake:10 (check_type_size)"
+      - "build/_deps/ogg-src/CMakeLists.txt:69 (include)"
+    checks:
+      - "Check size of short"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-ot7x0t"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-ot7x0t"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_SHORT_SIZE"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-ot7x0t'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_8df9f.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:49:30.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ot7x0t\\cmTC_8df9f.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_8df9f.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ot7x0t\\Debug\\".
+          Creating directory "cmTC_8df9f.dir\\Debug\\cmTC_8df9f.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_8df9f.dir\\Debug\\cmTC_8df9f.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_8df9f.dir\\Debug\\cmTC_8df9f.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_8df9f.dir\\Debug\\\\" /Fd"cmTC_8df9f.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ot7x0t\\SHORT_SIZE.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_8df9f.dir\\Debug\\\\" /Fd"cmTC_8df9f.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ot7x0t\\SHORT_SIZE.c"
+          SHORT_SIZE.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ot7x0t\\Debug\\cmTC_8df9f.exe" /INCREMENTAL /ILK:"cmTC_8df9f.dir\\Debug\\cmTC_8df9f.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-ot7x0t/Debug/cmTC_8df9f.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-ot7x0t/Debug/cmTC_8df9f.lib" /MACHINE:X64  /machine:x64 cmTC_8df9f.dir\\Debug\\SHORT_SIZE.obj
+          cmTC_8df9f.vcxproj -> C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ot7x0t\\Debug\\cmTC_8df9f.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_8df9f.dir\\Debug\\cmTC_8df9f.tlog\\unsuccessfulbuild".
+          Touching "cmTC_8df9f.dir\\Debug\\cmTC_8df9f.tlog\\cmTC_8df9f.lastbuildstate".
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ot7x0t\\cmTC_8df9f.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:04.24
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "build/_deps/ogg-src/cmake/CheckSizes.cmake:11 (check_type_size)"
+      - "build/_deps/ogg-src/CMakeLists.txt:69 (include)"
+    checks:
+      - "Check size of int"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-5vwxw3"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-5vwxw3"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_INT_SIZE"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-5vwxw3'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_d3a45.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:49:37.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5vwxw3\\cmTC_d3a45.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_d3a45.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5vwxw3\\Debug\\".
+          Creating directory "cmTC_d3a45.dir\\Debug\\cmTC_d3a45.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_d3a45.dir\\Debug\\cmTC_d3a45.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_d3a45.dir\\Debug\\cmTC_d3a45.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_d3a45.dir\\Debug\\\\" /Fd"cmTC_d3a45.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5vwxw3\\INT_SIZE.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_d3a45.dir\\Debug\\\\" /Fd"cmTC_d3a45.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5vwxw3\\INT_SIZE.c"
+          INT_SIZE.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5vwxw3\\Debug\\cmTC_d3a45.exe" /INCREMENTAL /ILK:"cmTC_d3a45.dir\\Debug\\cmTC_d3a45.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-5vwxw3/Debug/cmTC_d3a45.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-5vwxw3/Debug/cmTC_d3a45.lib" /MACHINE:X64  /machine:x64 cmTC_d3a45.dir\\Debug\\INT_SIZE.obj
+          cmTC_d3a45.vcxproj -> C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5vwxw3\\Debug\\cmTC_d3a45.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_d3a45.dir\\Debug\\cmTC_d3a45.tlog\\unsuccessfulbuild".
+          Touching "cmTC_d3a45.dir\\Debug\\cmTC_d3a45.tlog\\cmTC_d3a45.lastbuildstate".
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5vwxw3\\cmTC_d3a45.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:03.08
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "build/_deps/ogg-src/cmake/CheckSizes.cmake:12 (check_type_size)"
+      - "build/_deps/ogg-src/CMakeLists.txt:69 (include)"
+    checks:
+      - "Check size of long"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-3csejw"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-3csejw"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_LONG_SIZE"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-3csejw'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_321eb.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:49:43.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3csejw\\cmTC_321eb.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_321eb.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3csejw\\Debug\\".
+          Creating directory "cmTC_321eb.dir\\Debug\\cmTC_321eb.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_321eb.dir\\Debug\\cmTC_321eb.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_321eb.dir\\Debug\\cmTC_321eb.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_321eb.dir\\Debug\\\\" /Fd"cmTC_321eb.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3csejw\\LONG_SIZE.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_321eb.dir\\Debug\\\\" /Fd"cmTC_321eb.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3csejw\\LONG_SIZE.c"
+          LONG_SIZE.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3csejw\\Debug\\cmTC_321eb.exe" /INCREMENTAL /ILK:"cmTC_321eb.dir\\Debug\\cmTC_321eb.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-3csejw/Debug/cmTC_321eb.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-3csejw/Debug/cmTC_321eb.lib" /MACHINE:X64  /machine:x64 cmTC_321eb.dir\\Debug\\LONG_SIZE.obj
+          cmTC_321eb.vcxproj -> C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3csejw\\Debug\\cmTC_321eb.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_321eb.dir\\Debug\\cmTC_321eb.tlog\\unsuccessfulbuild".
+          Touching "cmTC_321eb.dir\\Debug\\cmTC_321eb.tlog\\cmTC_321eb.lastbuildstate".
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-3csejw\\cmTC_321eb.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:03.03
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "build/_deps/ogg-src/cmake/CheckSizes.cmake:13 (check_type_size)"
+      - "build/_deps/ogg-src/CMakeLists.txt:69 (include)"
+    checks:
+      - "Check size of long long"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-ojquik"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-ojquik"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/ogg-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_LONG_LONG_SIZE"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-ojquik'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_83eaf.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:49:47.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ojquik\\cmTC_83eaf.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_83eaf.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ojquik\\Debug\\".
+          Creating directory "cmTC_83eaf.dir\\Debug\\cmTC_83eaf.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_83eaf.dir\\Debug\\cmTC_83eaf.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_83eaf.dir\\Debug\\cmTC_83eaf.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_83eaf.dir\\Debug\\\\" /Fd"cmTC_83eaf.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ojquik\\LONG_LONG_SIZE.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_83eaf.dir\\Debug\\\\" /Fd"cmTC_83eaf.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ojquik\\LONG_LONG_SIZE.c"
+          LONG_LONG_SIZE.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ojquik\\Debug\\cmTC_83eaf.exe" /INCREMENTAL /ILK:"cmTC_83eaf.dir\\Debug\\cmTC_83eaf.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-ojquik/Debug/cmTC_83eaf.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-ojquik/Debug/cmTC_83eaf.lib" /MACHINE:X64  /machine:x64 cmTC_83eaf.dir\\Debug\\LONG_LONG_SIZE.obj
+          cmTC_83eaf.vcxproj -> C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ojquik\\Debug\\cmTC_83eaf.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_83eaf.dir\\Debug\\cmTC_83eaf.tlog\\unsuccessfulbuild".
+          Touching "cmTC_83eaf.dir\\Debug\\cmTC_83eaf.tlog\\cmTC_83eaf.lastbuildstate".
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ojquik\\cmTC_83eaf.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:02.29
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckCSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "build/_deps/flac-src/cmake/UseSystemExtensions.cmake:3 (check_c_source_compiles)"
+      - "build/_deps/flac-src/CMakeLists.txt:107 (include)"
+    checks:
+      - "Performing Test HAVE_MBSTATE"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-rw1bgb"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-rw1bgb"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_MBSTATE"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-rw1bgb'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_ec224.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:12.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-rw1bgb\\cmTC_ec224.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_ec224.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-rw1bgb\\Debug\\".
+          Creating directory "cmTC_ec224.dir\\Debug\\cmTC_ec224.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_ec224.dir\\Debug\\cmTC_ec224.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_ec224.dir\\Debug\\cmTC_ec224.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_MBSTATE /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_ec224.dir\\Debug\\\\" /Fd"cmTC_ec224.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-rw1bgb\\src.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_MBSTATE /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_ec224.dir\\Debug\\\\" /Fd"cmTC_ec224.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-rw1bgb\\src.c"
+          src.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-rw1bgb\\Debug\\cmTC_ec224.exe" /INCREMENTAL /ILK:"cmTC_ec224.dir\\Debug\\cmTC_ec224.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-rw1bgb/Debug/cmTC_ec224.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-rw1bgb/Debug/cmTC_ec224.lib" /MACHINE:X64  /machine:x64 cmTC_ec224.dir\\Debug\\src.obj
+          cmTC_ec224.vcxproj -> C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-rw1bgb\\Debug\\cmTC_ec224.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_ec224.dir\\Debug\\cmTC_ec224.tlog\\unsuccessfulbuild".
+          Touching "cmTC_ec224.dir\\Debug\\cmTC_ec224.tlog\\cmTC_ec224.lastbuildstate".
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-rw1bgb\\cmTC_ec224.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.47
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckCSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "build/_deps/flac-src/cmake/UseSystemExtensions.cmake:16 (check_c_source_compiles)"
+      - "build/_deps/flac-src/CMakeLists.txt:107 (include)"
+    checks:
+      - "Performing Test DODEFINE_EXTENSIONS"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-g4er4a"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-g4er4a"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "DODEFINE_EXTENSIONS"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-g4er4a'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_cbd88.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:15.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-g4er4a\\cmTC_cbd88.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_cbd88.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-g4er4a\\Debug\\".
+          Creating directory "cmTC_cbd88.dir\\Debug\\cmTC_cbd88.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_cbd88.dir\\Debug\\cmTC_cbd88.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_cbd88.dir\\Debug\\cmTC_cbd88.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D DODEFINE_EXTENSIONS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_cbd88.dir\\Debug\\\\" /Fd"cmTC_cbd88.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-g4er4a\\src.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D DODEFINE_EXTENSIONS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_cbd88.dir\\Debug\\\\" /Fd"cmTC_cbd88.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-g4er4a\\src.c"
+          src.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-g4er4a\\Debug\\cmTC_cbd88.exe" /INCREMENTAL /ILK:"cmTC_cbd88.dir\\Debug\\cmTC_cbd88.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-g4er4a/Debug/cmTC_cbd88.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-g4er4a/Debug/cmTC_cbd88.lib" /MACHINE:X64  /machine:x64 cmTC_cbd88.dir\\Debug\\src.obj
+          cmTC_cbd88.vcxproj -> C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-g4er4a\\Debug\\cmTC_cbd88.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_cbd88.dir\\Debug\\cmTC_cbd88.tlog\\unsuccessfulbuild".
+          Touching "cmTC_cbd88.dir\\Debug\\cmTC_cbd88.tlog\\cmTC_cbd88.lastbuildstate".
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-g4er4a\\cmTC_cbd88.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:02.04
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "build/_deps/flac-src/CMakeLists.txt:111 (check_include_file)"
+    checks:
+      - "Looking for byteswap.h"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-zs2m21"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-zs2m21"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_BYTESWAP_H"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-zs2m21'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_d999c.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:18.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-zs2m21\\cmTC_d999c.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_d999c.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-zs2m21\\Debug\\".
+          Creating directory "cmTC_d999c.dir\\Debug\\cmTC_d999c.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_d999c.dir\\Debug\\cmTC_d999c.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_d999c.dir\\Debug\\cmTC_d999c.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_d999c.dir\\Debug\\\\" /Fd"cmTC_d999c.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-zs2m21\\CheckIncludeFile.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_d999c.dir\\Debug\\\\" /Fd"cmTC_d999c.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-zs2m21\\CheckIncludeFile.c"
+          CheckIncludeFile.c
+        C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-zs2m21\\CheckIncludeFile.c(1,10): error C1083: Cannot open include file: 'byteswap.h': No such file or directory [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-zs2m21\\cmTC_d999c.vcxproj]
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-zs2m21\\cmTC_d999c.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-zs2m21\\cmTC_d999c.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-zs2m21\\CheckIncludeFile.c(1,10): error C1083: Cannot open include file: 'byteswap.h': No such file or directory [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-zs2m21\\cmTC_d999c.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:01.22
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "build/_deps/flac-src/CMakeLists.txt:112 (check_include_file)"
+    checks:
+      - "Looking for inttypes.h"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-gnby1k"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-gnby1k"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_INTTYPES_H"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-gnby1k'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_d3241.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:20.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gnby1k\\cmTC_d3241.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_d3241.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gnby1k\\Debug\\".
+          Creating directory "cmTC_d3241.dir\\Debug\\cmTC_d3241.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_d3241.dir\\Debug\\cmTC_d3241.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_d3241.dir\\Debug\\cmTC_d3241.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_d3241.dir\\Debug\\\\" /Fd"cmTC_d3241.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gnby1k\\CheckIncludeFile.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_d3241.dir\\Debug\\\\" /Fd"cmTC_d3241.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gnby1k\\CheckIncludeFile.c"
+          CheckIncludeFile.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gnby1k\\Debug\\cmTC_d3241.exe" /INCREMENTAL /ILK:"cmTC_d3241.dir\\Debug\\cmTC_d3241.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-gnby1k/Debug/cmTC_d3241.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-gnby1k/Debug/cmTC_d3241.lib" /MACHINE:X64  /machine:x64 cmTC_d3241.dir\\Debug\\CheckIncludeFile.obj
+          cmTC_d3241.vcxproj -> C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gnby1k\\Debug\\cmTC_d3241.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_d3241.dir\\Debug\\cmTC_d3241.tlog\\unsuccessfulbuild".
+          Touching "cmTC_d3241.dir\\Debug\\cmTC_d3241.tlog\\cmTC_d3241.lastbuildstate".
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gnby1k\\cmTC_d3241.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.69
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "build/_deps/flac-src/CMakeLists.txt:114 (check_include_file)"
+    checks:
+      - "Looking for stdbool.h"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-hm9twe"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-hm9twe"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_STDBOOL_H"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-hm9twe'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_53786.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:23.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-hm9twe\\cmTC_53786.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_53786.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-hm9twe\\Debug\\".
+          Creating directory "cmTC_53786.dir\\Debug\\cmTC_53786.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_53786.dir\\Debug\\cmTC_53786.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_53786.dir\\Debug\\cmTC_53786.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_53786.dir\\Debug\\\\" /Fd"cmTC_53786.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-hm9twe\\CheckIncludeFile.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_53786.dir\\Debug\\\\" /Fd"cmTC_53786.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-hm9twe\\CheckIncludeFile.c"
+          CheckIncludeFile.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-hm9twe\\Debug\\cmTC_53786.exe" /INCREMENTAL /ILK:"cmTC_53786.dir\\Debug\\cmTC_53786.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-hm9twe/Debug/cmTC_53786.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-hm9twe/Debug/cmTC_53786.lib" /MACHINE:X64  /machine:x64 cmTC_53786.dir\\Debug\\CheckIncludeFile.obj
+          cmTC_53786.vcxproj -> C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-hm9twe\\Debug\\cmTC_53786.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_53786.dir\\Debug\\cmTC_53786.tlog\\unsuccessfulbuild".
+          Touching "cmTC_53786.dir\\Debug\\cmTC_53786.tlog\\cmTC_53786.lastbuildstate".
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-hm9twe\\cmTC_53786.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.32
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "build/_deps/flac-src/CMakeLists.txt:115 (check_include_file)"
+    checks:
+      - "Looking for arm_neon.h"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-lxer2e"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-lxer2e"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "FLAC__HAS_NEONINTRIN"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-lxer2e'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_60335.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:24.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-lxer2e\\cmTC_60335.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_60335.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-lxer2e\\Debug\\".
+          Creating directory "cmTC_60335.dir\\Debug\\cmTC_60335.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_60335.dir\\Debug\\cmTC_60335.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_60335.dir\\Debug\\cmTC_60335.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_60335.dir\\Debug\\\\" /Fd"cmTC_60335.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-lxer2e\\CheckIncludeFile.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_60335.dir\\Debug\\\\" /Fd"cmTC_60335.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-lxer2e\\CheckIncludeFile.c"
+          CheckIncludeFile.c
+        C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\include\\arm_neon.h(21,1): error C1189: #error:  This header is specific to ARM targets [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-lxer2e\\cmTC_60335.vcxproj]
+          (compiling source file 'CheckIncludeFile.c')
+          
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-lxer2e\\cmTC_60335.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-lxer2e\\cmTC_60335.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\include\\arm_neon.h(21,1): error C1189: #error:  This header is specific to ARM targets [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-lxer2e\\cmTC_60335.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:01.03
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "build/_deps/flac-src/CMakeLists.txt:122 (check_include_file)"
+    checks:
+      - "Looking for intrin.h"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-4dn8cd"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-4dn8cd"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "FLAC__HAS_X86INTRIN"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-4dn8cd'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_f79cf.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:26.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-4dn8cd\\cmTC_f79cf.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_f79cf.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-4dn8cd\\Debug\\".
+          Creating directory "cmTC_f79cf.dir\\Debug\\cmTC_f79cf.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_f79cf.dir\\Debug\\cmTC_f79cf.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_f79cf.dir\\Debug\\cmTC_f79cf.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_f79cf.dir\\Debug\\\\" /Fd"cmTC_f79cf.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-4dn8cd\\CheckIncludeFile.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_f79cf.dir\\Debug\\\\" /Fd"cmTC_f79cf.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-4dn8cd\\CheckIncludeFile.c"
+          CheckIncludeFile.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-4dn8cd\\Debug\\cmTC_f79cf.exe" /INCREMENTAL /ILK:"cmTC_f79cf.dir\\Debug\\cmTC_f79cf.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-4dn8cd/Debug/cmTC_f79cf.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-4dn8cd/Debug/cmTC_f79cf.lib" /MACHINE:X64  /machine:x64 cmTC_f79cf.dir\\Debug\\CheckIncludeFile.obj
+          cmTC_f79cf.vcxproj -> C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-4dn8cd\\Debug\\cmTC_f79cf.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_f79cf.dir\\Debug\\cmTC_f79cf.tlog\\unsuccessfulbuild".
+          Touching "cmTC_f79cf.dir\\Debug\\cmTC_f79cf.tlog\\cmTC_f79cf.lastbuildstate".
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-4dn8cd\\cmTC_f79cf.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.95
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckFunctionExists.cmake:86 (try_compile)"
+      - "build/_deps/flac-src/CMakeLists.txt:127 (check_function_exists)"
+    checks:
+      - "Looking for fseeko"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-n9x6xv"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-n9x6xv"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_FSEEKO"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-n9x6xv'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_070cd.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:29.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n9x6xv\\cmTC_070cd.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_070cd.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n9x6xv\\Debug\\".
+          Creating directory "cmTC_070cd.dir\\Debug\\cmTC_070cd.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_070cd.dir\\Debug\\cmTC_070cd.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_070cd.dir\\Debug\\cmTC_070cd.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=fseeko /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_070cd.dir\\Debug\\\\" /Fd"cmTC_070cd.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n9x6xv\\CheckFunctionExists.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=fseeko /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_070cd.dir\\Debug\\\\" /Fd"cmTC_070cd.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n9x6xv\\CheckFunctionExists.c"
+          CheckFunctionExists.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n9x6xv\\Debug\\cmTC_070cd.exe" /INCREMENTAL /ILK:"cmTC_070cd.dir\\Debug\\cmTC_070cd.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-n9x6xv/Debug/cmTC_070cd.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-n9x6xv/Debug/cmTC_070cd.lib" /MACHINE:X64  /machine:x64 cmTC_070cd.dir\\Debug\\CheckFunctionExists.obj
+        CheckFunctionExists.obj : error LNK2019: unresolved external symbol fseeko referenced in function main [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n9x6xv\\cmTC_070cd.vcxproj]
+        C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n9x6xv\\Debug\\cmTC_070cd.exe : fatal error LNK1120: 1 unresolved externals [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n9x6xv\\cmTC_070cd.vcxproj]
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n9x6xv\\cmTC_070cd.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n9x6xv\\cmTC_070cd.vcxproj" (default target) (1) ->
+        (Link target) -> 
+          CheckFunctionExists.obj : error LNK2019: unresolved external symbol fseeko referenced in function main [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n9x6xv\\cmTC_070cd.vcxproj]
+          C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n9x6xv\\Debug\\cmTC_070cd.exe : fatal error LNK1120: 1 unresolved externals [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-n9x6xv\\cmTC_070cd.vcxproj]
+        
+            0 Warning(s)
+            2 Error(s)
+        
+        Time Elapsed 00:00:01.56
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckCSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "build/_deps/flac-src/CMakeLists.txt:129 (check_c_source_compiles)"
+    checks:
+      - "Performing Test HAVE_BSWAP16"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-mxt616"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-mxt616"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_BSWAP16"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-mxt616'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_5f666.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:31.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mxt616\\cmTC_5f666.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_5f666.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mxt616\\Debug\\".
+          Creating directory "cmTC_5f666.dir\\Debug\\cmTC_5f666.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_5f666.dir\\Debug\\cmTC_5f666.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_5f666.dir\\Debug\\cmTC_5f666.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_BSWAP16 /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_5f666.dir\\Debug\\\\" /Fd"cmTC_5f666.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mxt616\\src.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_BSWAP16 /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_5f666.dir\\Debug\\\\" /Fd"cmTC_5f666.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mxt616\\src.c"
+          src.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mxt616\\Debug\\cmTC_5f666.exe" /INCREMENTAL /ILK:"cmTC_5f666.dir\\Debug\\cmTC_5f666.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-mxt616/Debug/cmTC_5f666.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-mxt616/Debug/cmTC_5f666.lib" /MACHINE:X64  /machine:x64 cmTC_5f666.dir\\Debug\\src.obj
+        src.obj : error LNK2019: unresolved external symbol __builtin_bswap16 referenced in function main [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mxt616\\cmTC_5f666.vcxproj]
+        C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mxt616\\Debug\\cmTC_5f666.exe : fatal error LNK1120: 1 unresolved externals [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mxt616\\cmTC_5f666.vcxproj]
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mxt616\\cmTC_5f666.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mxt616\\cmTC_5f666.vcxproj" (default target) (1) ->
+        (Link target) -> 
+          src.obj : error LNK2019: unresolved external symbol __builtin_bswap16 referenced in function main [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mxt616\\cmTC_5f666.vcxproj]
+          C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mxt616\\Debug\\cmTC_5f666.exe : fatal error LNK1120: 1 unresolved externals [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mxt616\\cmTC_5f666.vcxproj]
+        
+            0 Warning(s)
+            2 Error(s)
+        
+        Time Elapsed 00:00:01.56
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckCSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "build/_deps/flac-src/CMakeLists.txt:130 (check_c_source_compiles)"
+    checks:
+      - "Performing Test HAVE_BSWAP32"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-z9bbj0"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-z9bbj0"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_BSWAP32"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-z9bbj0'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_f33c8.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:34.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-z9bbj0\\cmTC_f33c8.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_f33c8.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-z9bbj0\\Debug\\".
+          Creating directory "cmTC_f33c8.dir\\Debug\\cmTC_f33c8.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_f33c8.dir\\Debug\\cmTC_f33c8.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_f33c8.dir\\Debug\\cmTC_f33c8.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_BSWAP32 /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_f33c8.dir\\Debug\\\\" /Fd"cmTC_f33c8.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-z9bbj0\\src.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_BSWAP32 /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_f33c8.dir\\Debug\\\\" /Fd"cmTC_f33c8.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-z9bbj0\\src.c"
+          src.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-z9bbj0\\Debug\\cmTC_f33c8.exe" /INCREMENTAL /ILK:"cmTC_f33c8.dir\\Debug\\cmTC_f33c8.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-z9bbj0/Debug/cmTC_f33c8.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-z9bbj0/Debug/cmTC_f33c8.lib" /MACHINE:X64  /machine:x64 cmTC_f33c8.dir\\Debug\\src.obj
+        src.obj : error LNK2019: unresolved external symbol __builtin_bswap32 referenced in function main [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-z9bbj0\\cmTC_f33c8.vcxproj]
+        C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-z9bbj0\\Debug\\cmTC_f33c8.exe : fatal error LNK1120: 1 unresolved externals [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-z9bbj0\\cmTC_f33c8.vcxproj]
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-z9bbj0\\cmTC_f33c8.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-z9bbj0\\cmTC_f33c8.vcxproj" (default target) (1) ->
+        (Link target) -> 
+          src.obj : error LNK2019: unresolved external symbol __builtin_bswap32 referenced in function main [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-z9bbj0\\cmTC_f33c8.vcxproj]
+          C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-z9bbj0\\Debug\\cmTC_f33c8.exe : fatal error LNK1120: 1 unresolved externals [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-z9bbj0\\cmTC_f33c8.vcxproj]
+        
+            0 Warning(s)
+            2 Error(s)
+        
+        Time Elapsed 00:00:01.41
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckCSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "build/_deps/flac-src/CMakeLists.txt:131 (check_c_source_compiles)"
+    checks:
+      - "Performing Test HAVE_LANGINFO_CODESET"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-1l51az"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-1l51az"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_LANGINFO_CODESET"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-1l51az'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_243e5.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:38.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1l51az\\cmTC_243e5.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_243e5.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1l51az\\Debug\\".
+          Creating directory "cmTC_243e5.dir\\Debug\\cmTC_243e5.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_243e5.dir\\Debug\\cmTC_243e5.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_243e5.dir\\Debug\\cmTC_243e5.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_LANGINFO_CODESET /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_243e5.dir\\Debug\\\\" /Fd"cmTC_243e5.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1l51az\\src.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_LANGINFO_CODESET /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_243e5.dir\\Debug\\\\" /Fd"cmTC_243e5.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1l51az\\src.c"
+          src.c
+        C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1l51az\\src.c(2,14): error C1083: Cannot open include file: 'langinfo.h': No such file or directory [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1l51az\\cmTC_243e5.vcxproj]
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1l51az\\cmTC_243e5.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1l51az\\cmTC_243e5.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1l51az\\src.c(2,14): error C1083: Cannot open include file: 'langinfo.h': No such file or directory [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-1l51az\\cmTC_243e5.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:01.72
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckCCompilerFlag.cmake:51 (cmake_check_compiler_flag)"
+      - "build/_deps/flac-src/CMakeLists.txt:142 (check_c_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_WERROR_FLAG"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-otv7x7"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-otv7x7"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_WERROR_FLAG"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-otv7x7'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_f447c.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:41.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-otv7x7\\cmTC_f447c.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_f447c.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-otv7x7\\Debug\\".
+          Creating directory "cmTC_f447c.dir\\Debug\\cmTC_f447c.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_f447c.dir\\Debug\\cmTC_f447c.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_f447c.dir\\Debug\\cmTC_f447c.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_WERROR_FLAG /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_f447c.dir\\Debug\\\\" /Fd"cmTC_f447c.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue  -Werror "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-otv7x7\\src.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_WERROR_FLAG /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_f447c.dir\\Debug\\\\" /Fd"cmTC_f447c.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue  -Werror "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-otv7x7\\src.c"
+        cl : command line  error D8021: invalid numeric argument '/Werror' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-otv7x7\\cmTC_f447c.vcxproj]
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-otv7x7\\cmTC_f447c.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-otv7x7\\cmTC_f447c.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          cl : command line  error D8021: invalid numeric argument '/Werror' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-otv7x7\\cmTC_f447c.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:00.87
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckCCompilerFlag.cmake:51 (cmake_check_compiler_flag)"
+      - "build/_deps/flac-src/CMakeLists.txt:143 (check_c_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_DECL_AFTER_STMT_FLAG"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-ngs39h"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-ngs39h"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_DECL_AFTER_STMT_FLAG"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-ngs39h'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_ca476.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:42.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ngs39h\\cmTC_ca476.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_ca476.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ngs39h\\Debug\\".
+          Creating directory "cmTC_ca476.dir\\Debug\\cmTC_ca476.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_ca476.dir\\Debug\\cmTC_ca476.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_ca476.dir\\Debug\\cmTC_ca476.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_DECL_AFTER_STMT_FLAG /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_ca476.dir\\Debug\\\\" /Fd"cmTC_ca476.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue  -Wdeclaration-after-statement "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ngs39h\\src.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_DECL_AFTER_STMT_FLAG /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_ca476.dir\\Debug\\\\" /Fd"cmTC_ca476.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue  -Wdeclaration-after-statement "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ngs39h\\src.c"
+        cl : command line  error D8021: invalid numeric argument '/Wdeclaration-after-statement' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ngs39h\\cmTC_ca476.vcxproj]
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ngs39h\\cmTC_ca476.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ngs39h\\cmTC_ca476.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          cl : command line  error D8021: invalid numeric argument '/Wdeclaration-after-statement' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ngs39h\\cmTC_ca476.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:01.33
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckCCompilerFlag.cmake:51 (cmake_check_compiler_flag)"
+      - "build/_deps/flac-src/CMakeLists.txt:144 (check_c_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_STACKREALIGN_FLAG"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-r1q4au"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-r1q4au"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_STACKREALIGN_FLAG"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-r1q4au'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_67e16.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:44.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-r1q4au\\cmTC_67e16.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_67e16.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-r1q4au\\Debug\\".
+          Creating directory "cmTC_67e16.dir\\Debug\\cmTC_67e16.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_67e16.dir\\Debug\\cmTC_67e16.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_67e16.dir\\Debug\\cmTC_67e16.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_STACKREALIGN_FLAG /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_67e16.dir\\Debug\\\\" /Fd"cmTC_67e16.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue  -mstackrealign "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-r1q4au\\src.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_STACKREALIGN_FLAG /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_67e16.dir\\Debug\\\\" /Fd"cmTC_67e16.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue  -mstackrealign "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-r1q4au\\src.c"
+        cl : command line  warning D9002: ignoring unknown option '-mstackrealign' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-r1q4au\\cmTC_67e16.vcxproj]
+          src.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-r1q4au\\Debug\\cmTC_67e16.exe" /INCREMENTAL /ILK:"cmTC_67e16.dir\\Debug\\cmTC_67e16.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-r1q4au/Debug/cmTC_67e16.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-r1q4au/Debug/cmTC_67e16.lib" /MACHINE:X64  /machine:x64 cmTC_67e16.dir\\Debug\\src.obj
+          cmTC_67e16.vcxproj -> C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-r1q4au\\Debug\\cmTC_67e16.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_67e16.dir\\Debug\\cmTC_67e16.tlog\\unsuccessfulbuild".
+          Touching "cmTC_67e16.dir\\Debug\\cmTC_67e16.tlog\\cmTC_67e16.lastbuildstate".
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-r1q4au\\cmTC_67e16.vcxproj" (default targets).
+        
+        Build succeeded.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-r1q4au\\cmTC_67e16.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          cl : command line  warning D9002: ignoring unknown option '-mstackrealign' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-r1q4au\\cmTC_67e16.vcxproj]
+        
+            1 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.36
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/flac-src/CMakeLists.txt:145 (check_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_WEFFCXX_FLAG"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-nltd6w"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-nltd6w"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /EHsc"
+      CMAKE_CXX_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_WEFFCXX_FLAG"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-nltd6w'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_13e09.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:46.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-nltd6w\\cmTC_13e09.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_13e09.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-nltd6w\\Debug\\".
+          Creating directory "cmTC_13e09.dir\\Debug\\cmTC_13e09.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_13e09.dir\\Debug\\cmTC_13e09.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_13e09.dir\\Debug\\cmTC_13e09.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_WEFFCXX_FLAG /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Fo"cmTC_13e09.dir\\Debug\\\\" /Fd"cmTC_13e09.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TP /errorReport:queue  -Weffc++ "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-nltd6w\\src.cxx"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_WEFFCXX_FLAG /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Fo"cmTC_13e09.dir\\Debug\\\\" /Fd"cmTC_13e09.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TP /errorReport:queue  -Weffc++ "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-nltd6w\\src.cxx"
+        cl : command line  error D8021: invalid numeric argument '/Weffc++' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-nltd6w\\cmTC_13e09.vcxproj]
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-nltd6w\\cmTC_13e09.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-nltd6w\\cmTC_13e09.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          cl : command line  error D8021: invalid numeric argument '/Weffc++' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-nltd6w\\cmTC_13e09.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:00.91
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "build/_deps/flac-src/src/libFLAC/CMakeLists.txt:3 (check_include_file)"
+    checks:
+      - "Looking for cpuid.h"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-5bfuhb"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-5bfuhb"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_CPUID_H"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-5bfuhb'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_6d122.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:48.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5bfuhb\\cmTC_6d122.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_6d122.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5bfuhb\\Debug\\".
+          Creating directory "cmTC_6d122.dir\\Debug\\cmTC_6d122.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_6d122.dir\\Debug\\cmTC_6d122.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_6d122.dir\\Debug\\cmTC_6d122.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_6d122.dir\\Debug\\\\" /Fd"cmTC_6d122.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5bfuhb\\CheckIncludeFile.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_6d122.dir\\Debug\\\\" /Fd"cmTC_6d122.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5bfuhb\\CheckIncludeFile.c"
+          CheckIncludeFile.c
+        C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5bfuhb\\CheckIncludeFile.c(1,10): error C1083: Cannot open include file: 'cpuid.h': No such file or directory [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5bfuhb\\cmTC_6d122.vcxproj]
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5bfuhb\\cmTC_6d122.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5bfuhb\\cmTC_6d122.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5bfuhb\\CheckIncludeFile.c(1,10): error C1083: Cannot open include file: 'cpuid.h': No such file or directory [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-5bfuhb\\cmTC_6d122.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:00.79
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "build/_deps/flac-src/src/libFLAC/CMakeLists.txt:4 (check_include_file)"
+    checks:
+      - "Looking for sys/param.h"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-02e79m"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-02e79m"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_SYS_PARAM_H"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-02e79m'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_c1f5b.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:49.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-02e79m\\cmTC_c1f5b.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_c1f5b.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-02e79m\\Debug\\".
+          Creating directory "cmTC_c1f5b.dir\\Debug\\cmTC_c1f5b.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_c1f5b.dir\\Debug\\cmTC_c1f5b.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_c1f5b.dir\\Debug\\cmTC_c1f5b.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_c1f5b.dir\\Debug\\\\" /Fd"cmTC_c1f5b.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-02e79m\\CheckIncludeFile.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_c1f5b.dir\\Debug\\\\" /Fd"cmTC_c1f5b.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-02e79m\\CheckIncludeFile.c"
+          CheckIncludeFile.c
+        C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-02e79m\\CheckIncludeFile.c(1,10): error C1083: Cannot open include file: 'sys/param.h': No such file or directory [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-02e79m\\cmTC_c1f5b.vcxproj]
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-02e79m\\cmTC_c1f5b.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-02e79m\\cmTC_c1f5b.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-02e79m\\CheckIncludeFile.c(1,10): error C1083: Cannot open include file: 'sys/param.h': No such file or directory [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-02e79m\\cmTC_c1f5b.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:00.90
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckFunctionExists.cmake:86 (try_compile)"
+      - "build/_deps/flac-src/src/libFLAC/CMakeLists.txt:7 (check_function_exists)"
+    checks:
+      - "Looking for lround"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-wxj6jr"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-wxj6jr"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_LROUND"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-wxj6jr'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_30821.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:51.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-wxj6jr\\cmTC_30821.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_30821.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-wxj6jr\\Debug\\".
+          Creating directory "cmTC_30821.dir\\Debug\\cmTC_30821.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_30821.dir\\Debug\\cmTC_30821.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_30821.dir\\Debug\\cmTC_30821.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=lround /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_30821.dir\\Debug\\\\" /Fd"cmTC_30821.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-wxj6jr\\CheckFunctionExists.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=lround /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_30821.dir\\Debug\\\\" /Fd"cmTC_30821.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-wxj6jr\\CheckFunctionExists.c"
+          CheckFunctionExists.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-wxj6jr\\Debug\\cmTC_30821.exe" /INCREMENTAL /ILK:"cmTC_30821.dir\\Debug\\cmTC_30821.ilk" /NOLOGO m.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-wxj6jr/Debug/cmTC_30821.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-wxj6jr/Debug/cmTC_30821.lib" /MACHINE:X64  /machine:x64 cmTC_30821.dir\\Debug\\CheckFunctionExists.obj
+        LINK : fatal error LNK1104: cannot open file 'm.lib' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-wxj6jr\\cmTC_30821.vcxproj]
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-wxj6jr\\cmTC_30821.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-wxj6jr\\cmTC_30821.vcxproj" (default target) (1) ->
+        (Link target) -> 
+          LINK : fatal error LNK1104: cannot open file 'm.lib' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-wxj6jr\\cmTC_30821.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:01.15
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "build/_deps/flac-src/cmake/CheckCPUArch.cmake:6 (try_compile)"
+      - "build/_deps/flac-src/cmake/CheckCPUArch.cmake:18 (_CHECK_CPU_ARCH)"
+      - "build/_deps/flac-src/src/libFLAC/CMakeLists.txt:13 (check_cpu_arch_x64)"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-build/CMakeFiles/CMakeTmp"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-build/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_FLAC__CPU_X86_64"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-build/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_83f53.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:52.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\_deps\\flac-build\\CMakeFiles\\CMakeTmp\\cmTC_83f53.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_83f53.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\_deps\\flac-build\\CMakeFiles\\CMakeTmp\\Debug\\".
+          Creating directory "cmTC_83f53.dir\\Debug\\cmTC_83f53.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_83f53.dir\\Debug\\cmTC_83f53.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_83f53.dir\\Debug\\cmTC_83f53.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_83f53.dir\\Debug\\\\" /Fd"cmTC_83f53.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\_deps\\flac-build\\CMakeFiles\\CMakeTmp\\CheckCPUArch.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_83f53.dir\\Debug\\\\" /Fd"cmTC_83f53.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\_deps\\flac-build\\CMakeFiles\\CMakeTmp\\CheckCPUArch.c"
+          CheckCPUArch.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\_deps\\flac-build\\CMakeFiles\\CMakeTmp\\Debug\\cmTC_83f53.exe" /INCREMENTAL /ILK:"cmTC_83f53.dir\\Debug\\cmTC_83f53.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-build/CMakeFiles/CMakeTmp/Debug/cmTC_83f53.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-build/CMakeFiles/CMakeTmp/Debug/cmTC_83f53.lib" /MACHINE:X64  /machine:x64 cmTC_83f53.dir\\Debug\\CheckCPUArch.obj
+          cmTC_83f53.vcxproj -> C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\_deps\\flac-build\\CMakeFiles\\CMakeTmp\\Debug\\cmTC_83f53.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_83f53.dir\\Debug\\cmTC_83f53.tlog\\unsuccessfulbuild".
+          Touching "cmTC_83f53.dir\\Debug\\cmTC_83f53.tlog\\cmTC_83f53.lastbuildstate".
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\_deps\\flac-build\\CMakeFiles\\CMakeTmp\\cmTC_83f53.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.90
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckCCompilerFlag.cmake:51 (cmake_check_compiler_flag)"
+      - "build/_deps/flac-src/src/libFLAC/CMakeLists.txt:101 (check_c_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_ASSOC_MATH"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-gka9l8"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-gka9l8"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_ASSOC_MATH"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-gka9l8'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_fd2c3.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:50:55.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_fd2c3.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\Debug\\".
+          Creating directory "cmTC_fd2c3.dir\\Debug\\cmTC_fd2c3.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_fd2c3.dir\\Debug\\cmTC_fd2c3.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_fd2c3.dir\\Debug\\cmTC_fd2c3.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_ASSOC_MATH /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_fd2c3.dir\\Debug\\\\" /Fd"cmTC_fd2c3.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue  -fassociative-math -fno-signed-zeros -fno-trapping-math -freciprocal-math "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\src.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D HAVE_ASSOC_MATH /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_fd2c3.dir\\Debug\\\\" /Fd"cmTC_fd2c3.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue  -fassociative-math -fno-signed-zeros -fno-trapping-math -freciprocal-math "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\src.c"
+        cl : command line  warning D9002: ignoring unknown option '-fassociative-math' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj]
+        cl : command line  warning D9002: ignoring unknown option '-fno-signed-zeros' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj]
+        cl : command line  warning D9002: ignoring unknown option '-fno-trapping-math' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj]
+        cl : command line  warning D9002: ignoring unknown option '-freciprocal-math' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj]
+          src.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\Debug\\cmTC_fd2c3.exe" /INCREMENTAL /ILK:"cmTC_fd2c3.dir\\Debug\\cmTC_fd2c3.ilk" /NOLOGO m.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-gka9l8/Debug/cmTC_fd2c3.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-gka9l8/Debug/cmTC_fd2c3.lib" /MACHINE:X64  /machine:x64 cmTC_fd2c3.dir\\Debug\\src.obj
+        LINK : fatal error LNK1104: cannot open file 'm.lib' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj]
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          cl : command line  warning D9002: ignoring unknown option '-fassociative-math' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj]
+          cl : command line  warning D9002: ignoring unknown option '-fno-signed-zeros' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj]
+          cl : command line  warning D9002: ignoring unknown option '-fno-trapping-math' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj]
+          cl : command line  warning D9002: ignoring unknown option '-freciprocal-math' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj]
+        
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj" (default target) (1) ->
+        (Link target) -> 
+          LINK : fatal error LNK1104: cannot open file 'm.lib' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gka9l8\\cmTC_fd2c3.vcxproj]
+        
+            4 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:00.91
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckLibraryExists.cmake:69 (try_compile)"
+      - "build/_deps/vorbis-src/CMakeLists.txt:62 (check_library_exists)"
+    checks:
+      - "Looking for floor in m"
+    directories:
+      source: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-7qtkfl"
+      binary: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-7qtkfl"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/sfml-src/cmake/Modules/;C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/vorbis-src/cmake"
+      CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      CMAKE_OSX_DEPLOYMENT_TARGET: "13.0"
+    buildResult:
+      variable: "HAVE_LIBM"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-7qtkfl'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_5b6e2.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.12.6+db5f6012c for .NET Framework
+        Build started 2026-12-01 15:51:13.
+        
+        Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-7qtkfl\\cmTC_5b6e2.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_5b6e2.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-7qtkfl\\Debug\\".
+          Creating directory "cmTC_5b6e2.dir\\Debug\\cmTC_5b6e2.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_5b6e2.dir\\Debug\\cmTC_5b6e2.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_5b6e2.dir\\Debug\\cmTC_5b6e2.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=floor /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_5b6e2.dir\\Debug\\\\" /Fd"cmTC_5b6e2.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-7qtkfl\\CheckFunctionExists.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.42.34433 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=floor /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_5b6e2.dir\\Debug\\\\" /Fd"cmTC_5b6e2.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-7qtkfl\\CheckFunctionExists.c"
+          CheckFunctionExists.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.42.34433\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-7qtkfl\\Debug\\cmTC_5b6e2.exe" /INCREMENTAL /ILK:"cmTC_5b6e2.dir\\Debug\\cmTC_5b6e2.ilk" /NOLOGO m.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-7qtkfl/Debug/cmTC_5b6e2.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/CMakeScratch/TryCompile-7qtkfl/Debug/cmTC_5b6e2.lib" /MACHINE:X64  /machine:x64 cmTC_5b6e2.dir\\Debug\\CheckFunctionExists.obj
+        LINK : fatal error LNK1104: cannot open file 'm.lib' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-7qtkfl\\cmTC_5b6e2.vcxproj]
+        Done Building Project "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-7qtkfl\\cmTC_5b6e2.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-7qtkfl\\cmTC_5b6e2.vcxproj" (default target) (1) ->
+        (Link target) -> 
+          LINK : fatal error LNK1104: cannot open file 'm.lib' [C:\\Users\\User\\Desktop\\finalinis_PII_Ugnius_Kunickas\\abovetale\\build\\CMakeFiles\\CMakeScratch\\TryCompile-7qtkfl\\cmTC_5b6e2.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:00.98
+        
+      exitCode: 1
+...

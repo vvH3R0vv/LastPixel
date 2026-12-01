@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\vorbis-subbuild\CMakeFiles\1ee128651f803812c9c0364df78c793b\vorbis-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\vorbis-subbuild\CMakeFiles\1ee128651f803812c9c0364df78c793b\vorbis-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\vorbis-subbuild\CMakeFiles\1ee128651f803812c9c0364df78c793b\vorbis-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\vorbis-subbuild\CMakeFiles\1ee128651f803812c9c0364df78c793b\vorbis-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\vorbis-subbuild\CMakeFiles\1ee128651f803812c9c0364df78c793b\vorbis-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\vorbis-subbuild\CMakeFiles\1ee128651f803812c9c0364df78c793b\vorbis-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\vorbis-subbuild\CMakeFiles\1ee128651f803812c9c0364df78c793b\vorbis-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\vorbis-subbuild\CMakeFiles\1ee128651f803812c9c0364df78c793b\vorbis-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\vorbis-subbuild\CMakeFiles\4169765472afc7e55504650b0c0c7f14\vorbis-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\vorbis-subbuild\CMakeFiles\f3af4cfba8aff40412da56e08510c510\vorbis-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\vorbis-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\vorbis-subbuild\CMakeFiles\vorbis-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{1E8E111D-0B60-3C45-87BF-EE263757FD06}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\flac-subbuild\CMakeFiles\66696aad5c7e0b4c680b5c1c25191b08\flac-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\flac-subbuild\CMakeFiles\66696aad5c7e0b4c680b5c1c25191b08\flac-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\flac-subbuild\CMakeFiles\66696aad5c7e0b4c680b5c1c25191b08\flac-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\flac-subbuild\CMakeFiles\66696aad5c7e0b4c680b5c1c25191b08\flac-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\flac-subbuild\CMakeFiles\66696aad5c7e0b4c680b5c1c25191b08\flac-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\flac-subbuild\CMakeFiles\66696aad5c7e0b4c680b5c1c25191b08\flac-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\flac-subbuild\CMakeFiles\66696aad5c7e0b4c680b5c1c25191b08\flac-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\flac-subbuild\CMakeFiles\66696aad5c7e0b4c680b5c1c25191b08\flac-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\flac-subbuild\CMakeFiles\34331ea1f86584a228f289172ff074ee\flac-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\flac-subbuild\CMakeFiles\9ef11eb1e5a7c8286c31922e99231309\flac-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\flac-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\User\Desktop\finalinis_PII_Ugnius_Kunickas\abovetale\build\_deps\flac-subbuild\CMakeFiles\flac-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{63C692AA-D9AA-3508-B246-072E8E30C40F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

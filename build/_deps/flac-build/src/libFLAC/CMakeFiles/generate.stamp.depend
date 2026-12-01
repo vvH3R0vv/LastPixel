@@ -1,0 +1,7 @@
+# CMake generation dependency list for this directory.
+C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.29/Modules/CheckCSourceCompiles.cmake
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/CMakeFiles/cmake.verify_globs
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake/CheckA64NEON.cmake
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake/CheckCPUArch.c.in
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/cmake/CheckCPUArch.cmake
+C:/Users/User/Desktop/finalinis_PII_Ugnius_Kunickas/abovetale/build/_deps/flac-src/src/libFLAC/CMakeLists.txt
