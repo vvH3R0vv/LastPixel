@@ -94,7 +94,7 @@ Game::Game()
     , isChoosing(false), isDead(false)
     , shrinkEventTimer(18.f), shrinkTelegraph(0.f), shrinkActive(0.f), isShrunk(false)
     , shakeTimer(0.f), shakeIntensity(0.f)
-    , currentPhase(static_cast<PhaseType>(rand() % 8))
+    , currentPhase(static_cast<PhaseType>(rand() % 10))
     , phaseTimer(15.f + static_cast<float>(rand() % 6))
     , phaseChanging(false), phaseTransition(0.f)
     , phaseNameTimer(1.8f), phaseFlash(0.f)
@@ -129,7 +129,7 @@ void Game::reset() {
     shrinkEventTimer = 18.f; shrinkTelegraph = 0.f; shrinkActive = 0.f;
     isShrunk = false;
     currentPhase = forcedPhase >= 0 ? static_cast<PhaseType>(forcedPhase)
-        : static_cast<PhaseType>(phaseRand(8));
+        : static_cast<PhaseType>(phaseRand(10));
     phaseTimer = 15.f + static_cast<float>(phaseRand(6));
     phaseChanging = false;
     phaseTransition = 0.f;
@@ -156,6 +156,7 @@ void Game::reset() {
     }
     momentumSpeed = 0.f;
     momentumStopTimer = 0.f;
+    momentumStacks = 0; momentumTimer = 0.f; burstCd = 0.f; stimTimer = 0.f; stimCd = 0.f;
     lastStandUsed = false;
     bulletTimeActive = false;
     bulletTimeTimer = 0.f;
@@ -253,11 +254,6 @@ void Game::update(float dt) {
     for (auto& p : gOrbRings) p.t -= dt;
     gOrbRings.erase(std::remove_if(gOrbRings.begin(), gOrbRings.end(), [](OrbPart& p) { return p.t <= 0.f; }), gOrbRings.end());
     gOrbParts.erase(std::remove_if(gOrbParts.begin(), gOrbParts.end(), [](OrbPart& p) { return p.t <= 0.f; }), gOrbParts.end());
-
-    if (upgradeCounts[static_cast<int>(UpgradeID::GLASS)] > 0) {   // Glass: max HP stays at 5
-        player.maxHp = std::min(player.maxHp, GLASS_MAX_HP);
-        player.hp = std::min(player.hp, GLASS_MAX_HP);
-    }
 
     {   // Time Buffer (after a hit) and Last Frame (one hit from death) slow the game a little
         float timeScale2 = 1.f;
@@ -486,6 +482,26 @@ void Game::update(float dt) {
     }
     const bool mirrorActive = gMirrorTimer > 0.f;
 
+    // ── Stim: heal now, move faster for a while, then pay some HP back ─────────
+    const int stimLvl = upgradeCounts[static_cast<int>(UpgradeID::STIM)];
+    if (stimCd > 0.f) stimCd -= dt;
+    if (stimTimer > 0.f) {
+        stimTimer -= dt;
+        if (stimTimer <= 0.f) {                                     // the speed has worn off
+            stimTimer = 0.f;
+            player.hp = std::max(1, player.hp - STIM_COST);          // ...and you pay for it (never lethal)
+            sfx(SND_SLOW, 70.f);
+        }
+    }
+    if (stimLvl > 0 && stimTimer <= 0.f && stimCd <= 0.f && (keys::down(Act::ACTIVE) || panic)) {
+        const int ti = std::min(stimLvl - 1, 2);
+        stimTimer = STIM_DUR[ti];
+        stimCd = STIM_CDS[ti];
+        player.hp = std::min(player.maxHp, player.hp + STIM_HEAL);
+        sfx(SND_REGEN, 100.f);
+    }
+    const float stimMul = (stimTimer > 0.f) ? STIM_SPEED[std::min(stimLvl - 1, 2)] : 1.f;
+
     // ── Absorb: the next hit inside a short window heals you instead ──────────
     int absorbLvl = upgradeCounts[static_cast<int>(UpgradeID::ABSORB)];
     if (gAbsorbCd > 0.f)    gAbsorbCd -= dt;      // the cooldown only runs after a hit was absorbed
@@ -509,28 +525,16 @@ void Game::update(float dt) {
     }
     if (!keys::down(Act::ACTIVE)) sacrificeArmed = false;
 
-    // ── Momentum ──────────────────────────────────────────────────────────────
-    // Builds a top-speed bonus (not a separate movement) the longer you hold
-    // a direction; decays when you stop. Combines with slow-zone speedMul below.
-    int momLevel = upgradeCounts[static_cast<int>(UpgradeID::MOMENTUM)];
-    float momentumMul = 1.f;
+    // ── Momentum: a combo that grows while you stay unhurt and adds to orb charge ──
+    // One step every MOMENTUM_STEP_TIME seconds without a hit, up to a cap per level. A hit resets it.
+    const int momLevel = upgradeCounts[static_cast<int>(UpgradeID::MOMENTUM)];
     if (momLevel > 0) {
-        bool moving = keys::down(Act::MOVE_UP) ||
-            keys::down(Act::MOVE_LEFT) ||
-            keys::down(Act::MOVE_DOWN) ||
-            keys::down(Act::MOVE_RIGHT);
-
-        float maxBonus = 0.15f * momLevel;   // +15% / +30% / +45% top speed at max level
-        float rampTime = 1.1f;               // seconds of holding a direction to hit max bonus
-        float decayRate = 2.5f;              // how fast the bonus bleeds off when you stop
-
-        if (moving) {
-            momentumSpeed = std::min(maxBonus, momentumSpeed + (maxBonus / rampTime) * dt);
+        const int maxStacks = static_cast<int>(MOMENTUM_MAX_STACKS[std::min(momLevel - 1, 2)]);
+        if (momentumStacks < maxStacks) {
+            momentumTimer += dt;
+            if (momentumTimer >= MOMENTUM_STEP_TIME) { momentumTimer -= MOMENTUM_STEP_TIME; ++momentumStacks; }
         }
-        else {
-            momentumSpeed = std::max(0.f, momentumSpeed - decayRate * dt);
-        }
-        momentumMul = 1.f + momentumSpeed;
+        else momentumTimer = 0.f;
     }
 
     // ── Orb settings ──────────────────────────────────────────────────────────
@@ -538,7 +542,10 @@ void Game::update(float dt) {
     float orbInterval = 4.f;                           // Orb Charge no longer slows orb spawns
     float orbCharge = ORB_CHARGE_BASE + ORB_CHARGE_STEP * magnetLevel;
     if (upgradeCounts[static_cast<int>(UpgradeID::GLASS)] > 0) orbCharge *= GLASS_ORB_MUL;   // Glass: orbs are worth double
+    if (momentumStacks > 0) orbCharge *= 1.f + MOMENTUM_PER_STACK * momentumStacks;            // Momentum: the combo adds to every orb
+    if (stimTimer > 0.f) orbCharge *= STIM_ORB_MUL;                                          // Stim: orbs are worth less while it lasts
     const int burstLvl = upgradeCounts[static_cast<int>(UpgradeID::BURST)];
+    if (burstCd > 0.f) burstCd -= dt;
 
     // Bonus orb: when regular orbs end, ONE big yellow orb (3x lifetime) finishes the current upgrade
     if (!classic && !gBigOrbSpawned && score >= ORB_FADE_END) {
@@ -590,12 +597,20 @@ void Game::update(float dt) {
         p.y = std::clamp(p.y, box.position.y, box.position.y + box.size.y - player.shape.getSize().y);
         player.shape.setPosition(p);
     }
-    else player.update(dt, box, slowMul * momentumMul * phaseSpeed);
-    if (player.hp < hpPre) gKiller = "THE WALL";
+    else player.update(dt, box, slowMul * stimMul * phaseSpeed);
+    if (player.hp < hpPre) {
+        gKiller = "THE WALL";
+        if (upgradeCounts[static_cast<int>(UpgradeID::GLASS)] > 0) player.hp -= (hpPre - player.hp) * (GLASS_DMG_MUL - 1);   // Glass: wall touches hurt double too
+    }
     if (player.tookDamage) {
         if (pacifist) ++gHitCount;   // pacifist: the hit counter replaces health
         addShake(4.f, 0.22f); player.tookDamage = false; gHurtPending = true; sfx(SND_HIT, 100.f);
         gHitGlow = 1.f;
+        momentumStacks = 0; momentumTimer = 0.f;                       // Momentum: a hit breaks the combo
+        if (burstLvl > 0 && burstCd <= 0.f) {                          // Burst: a shockwave when you are hit, then a cooldown
+            orbBurst(burstLvl);
+            burstCd = BURST_CDS[std::min(burstLvl - 1, 2)];
+        }
         int tbLvl = upgradeCounts[static_cast<int>(UpgradeID::TIME_BUFFER)];
         if (tbLvl > 0) gTimeBuffer = BUFFER_DUR[std::min(tbLvl - 1, 2)];
     }
@@ -714,22 +729,24 @@ void Game::update(float dt) {
     if (orbFade < 1.f && orbTimer > orbInterval / (1.f - orbFade)) {
         orbTimer = 0.f;
         reseedEvent(seed, EV_ORB);   // the Nth orb (and its scatter minis) land in the same places on every run of this seed
-        orbs.push_back(Orb(
-            box.position.x + 20.f + prand() % (int)(box.size.x - 40),
-            box.position.y + 20.f + prand() % (int)(box.size.y - 40)));
-        if (classic) orbs.back().shape.setFillColor(CLASSIC_ORB_COL);   // classic: healing orbs look different
+        const int scatterLvl = upgradeCounts[static_cast<int>(UpgradeID::SCATTER)];
+        if (scatterLvl > 0) {   // Scatter: the orb spawns as 3 smaller orbs, each in its own spot
+            for (int i = 0; i < SCATTER_ORBS; ++i) {
+                Orb part(
+                    box.position.x + 20.f + prand() % (int)(box.size.x - 40),
+                    box.position.y + 20.f + prand() % (int)(box.size.y - 40));
+                part.shape.setSize({ SCATTER_ORB_SIZE, SCATTER_ORB_SIZE });
+                orbs.push_back(part);
+            }
+        }
+        else {
+            orbs.push_back(Orb(
+                box.position.x + 20.f + prand() % (int)(box.size.x - 40),
+                box.position.y + 20.f + prand() % (int)(box.size.y - 40)));
+            if (classic) orbs.back().shape.setFillColor(CLASSIC_ORB_COL);   // classic: healing orbs look different
+        }
 
         sfx(SND_ORB_SPAWN, 25.f);
-        // Scatter: bonus mini orbs (half size, quarter charge)
-        int scatterLvl = upgradeCounts[static_cast<int>(UpgradeID::SCATTER)];
-        for (int i = 0; i < scatterLvl * SCATTER_MINI_PER_LEVEL; ++i) {
-            Orb mini(
-                box.position.x + 20.f + prand() % (int)(box.size.x - 40),
-                box.position.y + 20.f + prand() % (int)(box.size.y - 40));
-            mini.shape.setSize({ 6.f, 6.f });
-            mini.life = 4.f;   // mini orbs also vanish sooner
-            orbs.push_back(mini);
-        }
     }
 
     sf::Vector2f pp = player.getCenter();
@@ -745,6 +762,11 @@ void Game::update(float dt) {
                 sf::Vector2f mid = o.shape.getPosition() + o.shape.getSize() * 0.5f;
                 o.shape.setSize({ 9.f, 9.f });
                 o.shape.setPosition(mid - sf::Vector2f(4.5f, 4.5f));
+            }
+            else if (osz > 7.5f) {                     // a Scatter orb shrinks a little too (and is worth less)
+                sf::Vector2f mid = o.shape.getPosition() + o.shape.getSize() * 0.5f;
+                o.shape.setSize({ 7.f, 7.f });
+                o.shape.setPosition(mid - sf::Vector2f(3.5f, 3.5f));
             }
             o.life = 1e9f;                             // ...and never despawns
         }
@@ -764,7 +786,19 @@ void Game::update(float dt) {
                 orbPopFx(o.shape.getPosition() + o.shape.getSize() * 0.5f, false, false);
                 return true;
             }
-            { bool tiny = o.shape.getSize().x < 8.f; bool big = o.shape.getSize().x > 14.f; bool aged = std::abs(o.shape.getSize().x - 9.f) < 0.5f; if (big) charge = 100.f; else charge += orbCharge * (tiny ? SCATTER_CHARGE_MUL : 1.f) * (aged ? 0.75f : 1.f); if (!tiny) ++gOrbsCollected; sfx(big ? SND_PICK : (tiny ? SND_ORB_SMALL : SND_ORB), tiny ? 55.f : 90.f); orbPopFx(o.shape.getPosition() + o.shape.getSize() * 0.5f, big, tiny); if (!tiny && burstLvl > 0) orbBurst(burstLvl); } return true;
+            {
+                const float osz2 = o.shape.getSize().x;
+                const bool big = osz2 > 14.f;
+                const bool small = osz2 > 6.5f && osz2 < 8.5f;                                   // a Scatter orb (8) or a shrunk one (7)
+                const bool aged = std::abs(osz2 - 9.f) < 0.5f || std::abs(osz2 - 7.f) < 0.5f;   // Scavenger: shrunk orbs give less
+                const int  scLvl = std::max(1, upgradeCounts[static_cast<int>(UpgradeID::SCATTER)]);
+                const float value = small ? SCATTER_VALUE[std::min(scLvl - 1, 2)] / SCATTER_ORBS : 1.f;
+                if (big) charge = 100.f; else charge += orbCharge * value * (aged ? 0.75f : 1.f);
+                ++gOrbsCollected;
+                sfx(big ? SND_PICK : (small ? SND_ORB_SMALL : SND_ORB), small ? 70.f : 90.f);
+                orbPopFx(o.shape.getPosition() + o.shape.getSize() * 0.5f, big, small);
+            }
+            return true;
         }
         return o.isDead();
         }), orbs.end());
@@ -799,11 +833,11 @@ void Game::update(float dt) {
             return;
         }
         if (!flat && upgradeCounts[static_cast<int>(UpgradeID::ADAPTIVE)] > 0) {
-            if (!gAdaptiveUsed) { dmg = static_cast<int>(std::ceil(dmg * ADAPTIVE_FIRST_MUL)); gAdaptiveUsed = true; }   // first hit of the phase
-            else { dmg = std::max(1, dmg - ADAPTIVE_REST_REDUCTION); }   // the rest: less
+            if (!gAdaptiveUsed) { dmg = std::min(dmg, ADAPTIVE_FIRST_MAX_DMG); gAdaptiveUsed = true; }   // the first hit of a phase is capped; the rest are normal
         }
         int hp0 = player.hp;
-        player.damage(dmg + ((bulwark && !flat) ? BULWARK_EXTRA_DMG : 0));
+        const int glassMul = (upgradeCounts[static_cast<int>(UpgradeID::GLASS)] > 0) ? GLASS_DMG_MUL : 1;   // Glass: every hit hurts double
+        player.damage((dmg + ((bulwark && !flat) ? BULWARK_EXTRA_DMG : 0)) * glassMul);
         if (player.hp < hp0) gKiller = src;
         int lsIdx = static_cast<int>(UpgradeID::LAST_STAND);
         if (player.hp <= 0 && upgradeCounts[lsIdx] > 0 && !lastStandUsed) {

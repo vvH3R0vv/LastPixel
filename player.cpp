@@ -54,10 +54,11 @@ void Player::update(float dt, sf::FloatRect box, float speedMul) {
     if (wrap) {
         const float minX = box.position.x, maxX = box.position.x + box.size.x - sz.x;
         const float minY = box.position.y, maxY = box.position.y + box.size.y - sz.y;
-        if (pos.x < minX) { pos.x = maxX; wall = true; }
-        else if (pos.x > maxX) { pos.x = minX; wall = true; }
-        if (pos.y < minY) { pos.y = maxY; wall = true; }
-        else if (pos.y > maxY) { pos.y = minY; wall = true; }
+        // Dimensional: crossing a wall just wraps you to the other side - it costs nothing
+        if (pos.x < minX) pos.x = maxX;
+        else if (pos.x > maxX) pos.x = minX;
+        if (pos.y < minY) pos.y = maxY;
+        else if (pos.y > maxY) pos.y = minY;
     }
     else if (pos.x < box.position.x) { pos.x = box.position.x;                     wall = true; velocity.x = 0.f; }
     if (!wrap && pos.x > box.position.x + box.size.x - sz.x) { pos.x = box.position.x + box.size.x - sz.x; wall = true; velocity.x = 0.f; }

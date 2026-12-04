@@ -36,7 +36,7 @@ void Game::pickNewPhase() {
     }
     else {
         int pick;
-        do { pick = phaseRand(8); } while (static_cast<PhaseType>(pick) == currentPhase);
+        do { pick = phaseRand(static_cast<int>(PHASES.size())); } while (static_cast<PhaseType>(pick) == currentPhase || !PHASES[pick].playable);
         currentPhase = static_cast<PhaseType>(pick);
     }
     sfx(SND_PHASE, 80.f);

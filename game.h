@@ -25,14 +25,15 @@
 //   VOID     "VOID"      white
 //   BLIGHT   "BLIGHT"    green
 //   ECHO     "ECHO"      pink
-//   TIDE     "TIDE"      dark blue   - PLACEHOLDER: not playable, not in the random pool
-//   THICKET  "THICKET"   dark green  - PLACEHOLDER: not playable, not in the random pool
-enum class PhaseType { BLITZ, LASER, HUNT, SIEGE, FRACTURE, VOID, BLIGHT, ECHO, TIDE, THICKET };
+//   TIDE     "TIDE"      dark blue
+//   ROOT     "ROOT"      dark green
+enum class PhaseType { BLITZ, LASER, HUNT, SIEGE, FRACTURE, VOID, BLIGHT, ECHO, TIDE, ROOT };
 
 // ── Upgrade catalogue ─────────────────────────────────────────────────────────
 // Only ONE active ability (key-activated) is chosen per run, in the pre-game draft.
+// New ids go at the END (before COUNT): the leaderboard stores upgrades by id.
 enum class UpgradeID {
-    HEAL_10,        // +10 HP (no cap)
+    HEAL_10,        // DISABLED: +10 HP (no cap)
     HP_MAX,         // +5 Max HP, no healing (no cap)
     SHIELD,         // Absorbs one hit, recharges over time  (cap 3)
     PHASE_SIGHT,    // Invincible during the last seconds of every phase (cap 3)
@@ -40,32 +41,33 @@ enum class UpgradeID {
     HP_REGEN,       // Faster passive HP recovery (cap 3)
     ORB_CHARGE,     // Every orb gives +5% more charge per level (cap 3)
     PHASE_STEP,     // [active] Mark a spot, then teleport back to it (cap 3)
-    MOMENTUM,       // DISABLED: kept in the code but never offered (cap 3)
+    MOMENTUM,       // A combo that grows while you stay unhurt and adds to orb charge; a hit resets it (cap 3)
     LAST_STAND,     // Survive one lethal hit at 1 HP (cap 1)
     BULLET_TIME,    // [active] Slow all projectiles briefly (cap 3)
     SHRINK,         // 35% smaller player (cap 1)
     SACRIFICE,      // [active] Trade 5 max HP for charge (cap 3)
     CLEAR,          // [active] Wipes all shots, mines and lasers (cap 3)
-    GRAZE,          // Near misses may heal 1 HP (cap 3)
-    SCATTER,        // Bonus mini orbs on every orb spawn (cap 3)
+    GRAZE,          // DISABLED: near misses may heal 1 HP (cap 3)
+    SCATTER,        // Every orb spawns as 3 smaller orbs worth 1.2x / 1.4x / 1.6x in total (cap 3)
     ORB_MAGNET,     // Orbs slowly drift toward the player (cap 3)
-    MIRROR,         // [active] Reflects shots that touch you for a short time (cap 3)
+    MIRROR,         // DISABLED [active]: reflects shots that touch you for a short time (cap 3)
     PANIC,          // At 1 HP, every active ability fires automatically (cap 1)
     POWER_DRAW,     // One time: your next upgrade gets 2 levels (cap 1)
-    BULWARK,        // Immune to slow zones and pushes, but every hit does +1 damage (cap 1)
+    BULWARK,        // DISABLED: immune to slow zones and pushes, but every hit does +1 damage (cap 1)
     SLOW_AURA,      // Shots extremely close to you move slower (cap 3)
     VANISH,         // [active] Disappear (untouchable); aimed + homing shots miss you (cap 3)
-    BURST,          // Collecting an orb fires a tiny clear around you (cap 3)
+    BURST,          // Taking a hit fires a shockwave that clears nearby shots, then a cooldown (cap 3)
     LUCKY,          // Small chance to negate a hit (cap 3)
     RESILIENCE,     // Longer invincibility frames after a hit (cap 3)
-    INVISIBLE,      // Now and then you turn invisible; aimed + homing shots miss you (cap 3)
-    ADAPTIVE,       // First hit of a phase x1.5, the rest of the phase -1 (cap 1)
-    TIME_BUFFER,    // Time slows briefly when you get hit (cap 3)
-    DIMENSIONAL,    // DISABLED (see UPGRADE_DEFS): walls wrap you to the opposite side (cap 1)
+    INVISIBLE,      // DISABLED: now and then you turn invisible; aimed + homing shots miss you (cap 3)
+    ADAPTIVE,       // The first hit of every phase deals at most 1 damage (cap 1)
+    TIME_BUFFER,    // Time slows (a little) for a while when you get hit (cap 3)
+    DIMENSIONAL,    // Walls wrap you to the opposite side, and touching a wall costs nothing (cap 1)
     LAST_FRAME,     // Time slows while one hit from death (cap 3)
-    SCAVENGER,      // DISABLED (see UPGRADE_DEFS): orbs never despawn, shrink and give 3/4 value (cap 1)
-    GLASS,          // Max HP becomes 5, orbs give 2x charge (cap 1)
+    SCAVENGER,      // Orbs never despawn: they shrink and give 3/4 value (cap 1)
+    GLASS,          // You take 2x damage, orbs give 2x charge (cap 1)
     ABSORB,         // [active] Arms a one-hit buffer: the next hit heals you for its damage instead (cap 3)
+    STIM,           // [active] Heal 10 now, move faster for a while, lose 5 HP when it ends; orbs worth 0.75x meanwhile (cap 3)
     COUNT
 };
 inline constexpr int UPGRADE_COUNT = static_cast<int>(UpgradeID::COUNT);
@@ -78,8 +80,13 @@ struct UpgradeDef {
     bool        enabled = true;    // false: kept in the code, never offered
     bool        active = false;    // key-activated ability (one is picked in the draft)
 };
+// The 8 active abilities offered in the start-of-run draft, in card order (Stim took Mirror's place).
+inline constexpr UpgradeID DRAFT_ACTIVES[8] = {
+    UpgradeID::DODGE_ROLL, UpgradeID::PHASE_STEP, UpgradeID::BULLET_TIME, UpgradeID::SACRIFICE,
+    UpgradeID::CLEAR, UpgradeID::STIM, UpgradeID::VANISH, UpgradeID::ABSORB };
+
 inline constexpr UpgradeDef UPGRADE_DEFS[UPGRADE_COUNT] = {
-    { "+10 HP",       "",              0 },
+    { "+10 HP",       "",              0, false },
     { "+5 MAX HP",    "",              0 },
     { "SHIELD",       "ABSORB HIT",    3 },
     { "PHASE SIGHT",  "SAFE AT END",   3 },
@@ -87,32 +94,33 @@ inline constexpr UpgradeDef UPGRADE_DEFS[UPGRADE_COUNT] = {
     { "HP REGEN",     "PASSIVE HEAL",  3 },
     { "ORB CHARGE",   "MORE PER ORB",  3 },
     { "PHASE STEP",   "MARK & TP [Q]", 3, true, true },
-    { "MOMENTUM",     "MOVE=SPEED",    3, false },
+    { "MOMENTUM",     "NO-HIT COMBO",  3 },
     { "LAST STAND",   "SURVIVE ONCE",  1 },
     { "BULLET TIME",  "SLOW [R]",      3, true, true },
     { "SHRINK",       "TURN SMALL",    1 },
     { "SACRIFICE",    "CONVERT HP [F]",3, true, true },
     { "CLEAR",        "WIPE ALL [C]",  3, true, true },
-    { "GRAZE",        "GRAZE: MAY HEAL",  3 },
-    { "SCATTER",      "+1 MINI ORB",   3 },
+    { "GRAZE",        "GRAZE: MAY HEAL",  3, false },
+    { "SCATTER",      "3 SMALL ORBS",  3 },
     { "ORB MAGNET",   "PULLS ORBS IN", 3 },
-    { "MIRROR",       "REFLECT [V]",   3, true, true },
+    { "MIRROR",       "REFLECT [V]",   3, false, true },
     { "PANIC",        "AUTO AT 1 HP",  1 },
     { "POWER DRAW",   "NEXT PICK x2",  1 },
-    { "BULWARK",      "NO PUSH, +1 DMG", 1 },
+    { "BULWARK",      "NO PUSH, +1 DMG", 1, false },
     { "SLOW AURA",    "SLOW NEAR SHOTS", 3 },
     { "VANISH",       "UNTOUCHABLE [X]", 3, true, true },
-    { "BURST",        "MINI CLEAR/ORB", 3 },
+    { "BURST",        "SHOCKWAVE ON HIT", 3 },
     { "LUCKY",        "RARE NEGATE HIT", 3 },
     { "RESILIENCE",   "LONGER I-FRAMES", 3 },
-    { "INVISIBLE",    "SNIPES MISS YOU", 3 },
-    { "ADAPTIVE",     "1ST x1.5, REST -1", 1 },
+    { "INVISIBLE",    "SNIPES MISS YOU", 3, false },
+    { "ADAPTIVE",     "1ST HIT MAX 1", 1 },
     { "TIME BUFFER",  "SLOW ON HIT",   3 },
-    { "DIMENSIONAL",  "WALLS WRAP AROUND", 1, false },
+    { "DIMENSIONAL",  "FREE WALL WRAP", 1 },
     { "LAST FRAME",   "SLOW NEAR DEATH", 3 },
-    { "SCAVENGER",    "ORBS STAY, SHRINK", 1, false },
-    { "GLASS",        "5 HP MAX, 2x ORBS", 1 },
+    { "SCAVENGER",    "ORBS STAY, SHRINK", 1 },
+    { "GLASS",        "2x DMG, 2x ORBS", 1 },
     { "ABSORB",       "HEAL NEXT HIT [E]", 3, true, true },
+    { "STIM",         "HEAL + SPEED",  3, true, true },
 };
 
 // ── Slow zone ─────────────────────────────────────────────────────────────────
@@ -333,7 +341,7 @@ public:
     bool  isDead;
     bool  isPaused = false;
     bool  isMuted = false;
-    int   forcedPhase = -1;   // >= 0: the run only ever uses this PhaseType (menu blocks TIDE / THICKET)
+    int   forcedPhase = -1;   // >= 0: the run only ever uses this PhaseType (the menu only offers playable phases)
 
     // ── Seeded runs: the seed decides the phase order and the upgrade offers ───
     std::uint32_t seed = 1;              // set before reset(); same seed = same phases + same first offers
@@ -398,8 +406,8 @@ public:
 
     // ── Upgrade state ─────────────────────────────────────────────────────────
     std::array<int, UPGRADE_COUNT>  upgradeCounts{};
-    std::array<UpgradeID, 4>        currentChoices{};   // 0-2: new upgrades, 3: the permanent regen (or heal) option
-    int  newCount = 3;                                   // how many of cards 0-2 are valid
+    std::array<UpgradeID, 6>        currentChoices{};   // 0-4: random options (new upgrades or ones you own), 5: the permanent regen option
+    int  newCount = 5;                                   // how many of cards 0-4 are valid
     bool isUpgradeScreen = false;                        // the opaque full-screen upgrade menu is open
     int  upgradeCursor = 0;                              // selected item on that screen
 
@@ -422,8 +430,13 @@ public:
 
     float regenTimer = 0.f;
     float phaseStepCooldown = 0.f;
-    float momentumSpeed = 0.f;
-    float momentumStopTimer = 0.f;
+    float momentumSpeed = 0.f;       // (old speed-bonus Momentum, unused)
+    float momentumStopTimer = 0.f;   // (old speed-bonus Momentum, unused)
+    int   momentumStacks = 0;        // Momentum: the current combo
+    float momentumTimer = 0.f;       // Momentum: seconds toward the next combo step
+    float burstCd = 0.f;             // Burst: seconds until it can fire again
+    float stimTimer = 0.f;           // Stim: seconds of speed left
+    float stimCd = 0.f;              // Stim: seconds until it can be used again
 
     bool lastStandUsed = false;
     bool sacrificeArmed = false;

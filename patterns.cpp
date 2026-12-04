@@ -749,6 +749,109 @@ void Game::spawnPattern() {
         spawnAimedLaser();
         break;
     }
+                        // ── Tide wave (TIDE) – a wall with a wavy front, one gap, from any side ──
+    case PAT_TIDE_WAVE: {
+        const int   side = prand() % 4;                    // 0 top, 1 bottom, 2 left, 3 right (the warning numbering)
+        const bool  sideways = (side >= 2);                // left / right: the wall moves horizontally
+        const float span = sideways ? bh : bw;
+        const float origin = sideways ? by : bx;
+        const float gapW = (sideways ? RAIN_GAP_H : RAIN_GAP_W) * 1.15f;
+        const float gap0 = origin + static_cast<float>(prand() % std::max(1, static_cast<int>(span - gapW)));
+        const float AMP = 70.f;                            // how far the front bulges
+        const float k = 0.035f + 0.01f * static_cast<float>(prand() % 4);
+        const float ph = static_cast<float>(prand() % 628) / 100.f;
+        const float v = spd * RAIN_SPEED_MUL;
+        for (float c = origin; c < origin + span; c += RAIN_SPACING) {
+            if (c >= gap0 && c <= gap0 + gapW) continue;
+            const float off = AMP * (0.5f + 0.5f * std::sin(ph + (c - origin) * k));   // later start = a wave in the front
+            sf::Vector2f pos, vel;
+            if (side == 0) { pos = { c, -RAIN_OFFSCREEN - off };                  vel = { 0.f, v }; }
+            else if (side == 1) { pos = { c, static_cast<float>(LH) + RAIN_OFFSCREEN + off }; vel = { 0.f, -v }; }
+            else if (side == 2) { pos = { -RAIN_OFFSCREEN - off, c };                  vel = { v, 0.f }; }
+            else { pos = { static_cast<float>(LW) + RAIN_OFFSCREEN + off, c }; vel = { -v, 0.f }; }
+            attacks.push_back(Attack(pos, vel, voidCol(COL_DECEL), BULLET_SMALL, false, false, tele, -1.f, bDmg));
+        }
+        if (currentPhase != PhaseType::VOID)
+            addWarning(side, origin + span * .5f, span * WARN_SPAN_WIDE, COL_DECEL, tele);
+        break;
+    }
+                      // ── Ripples (TIDE) – three rings, one after another, from one point ───
+    case PAT_TIDE_RIPPLE: {
+        float rx = bx + RANDOM_RADIAL_MARGIN + prand() % (int)(bw - 2.f * RANDOM_RADIAL_MARGIN);
+        float ry = by + RANDOM_RADIAL_MARGIN + prand() % (int)(bh - 2.f * RANDOM_RADIAL_MARGIN);
+        const int   RINGS = 3, N = 12;
+        const float STEP = 360.f / N;
+        const float spin = static_cast<float>(prand() % 360);
+        for (int r = 0; r < RINGS; ++r) {
+            const float t = tele + r * 0.45f;                           // each ring leaves a little later
+            const float off = spin + ((r % 2) ? STEP * 0.5f : 0.f);    // odd rings sit between the gaps of the last one
+            for (int i = 0; i < N; ++i) {
+                float a = (off + i * STEP) * DEG2RAD;
+                attacks.push_back(Attack({ rx, ry }, { std::cos(a) * spd * 0.65f, std::sin(a) * spd * 0.65f },
+                    voidCol(COL_DECEL), BULLET_SMALL, false, false, t, -1.f, bDmg));
+            }
+        }
+        if (currentPhase != PhaseType::VOID) {
+            addWarning(0, rx, 24.f, COL_DECEL, tele);
+            addWarning(1, rx, 24.f, COL_DECEL, tele);
+            addWarning(2, ry, 24.f, COL_DECEL, tele);
+            addWarning(3, ry, 24.f, COL_DECEL, tele);
+        }
+        break;
+    }
+                        // ── Roots (ROOT) – thin roots creep in from one edge, stop and linger ──
+    case PAT_ROOT_GROW: {
+        const int   side = prand() % 4;                    // 0 top, 1 bottom, 2 left, 3 right
+        const bool  sideways = (side >= 2);
+        int k; float w, gap;
+        lanes(sideways ? bh : bw, sideways ? LANES_ROWS : LANES_COLUMNS, k, w, gap);
+        const float origin = sideways ? by : bx;
+        const float THICK = std::min(w, 20.f);
+        const float LEN = 170.f;                           // body length; the tip is what reaches into the arena
+        const float v0 = spd * 0.9f;
+        for (int i = 0; i < k; ++i) {
+            const float c = origin + gap + w * .5f + i * (w + gap);
+            const float depth = (sideways ? bw : bh) * (0.35f + 0.1f * static_cast<float>(prand() % 5));   // 35-75 % across
+            const float travel = depth + 4.f;
+            const float decel = -(v0 * v0) / (2.f * travel);          // slows to a stop exactly at `depth`
+            const float life = 2.f * travel / v0 + 3.5f;              // moving time + 3.5 s of lingering
+            const float t = tele + i * 0.15f;                         // a little stagger, so they grow one by one
+            sf::Vector2f pos, vel, sz;
+            if (side == 0) { pos = { c, by - 4.f - LEN * .5f };            vel = { 0.f, v0 };  sz = { THICK, LEN }; }
+            else if (side == 1) { pos = { c, by + bh + 4.f + LEN * .5f };      vel = { 0.f, -v0 }; sz = { THICK, LEN }; }
+            else if (side == 2) { pos = { bx - 4.f - LEN * .5f, c };            vel = { v0, 0.f };  sz = { LEN, THICK }; }
+            else { pos = { bx + bw + 4.f + LEN * .5f, c };      vel = { -v0, 0.f }; sz = { LEN, THICK }; }
+            attacks.push_back(Attack(pos, vel, voidCol(pal::c(COL_PLAIN)), sz, false, false, t, life, bDmg,
+                /*accel=*/decel, /*minSpd=*/0.f, /*maxSpd=*/v0));
+            if (currentPhase != PhaseType::VOID)
+                addWarning(side, c, std::max(THICK, w * 0.6f), pal::c(COL_PLAIN), t);
+        }
+        break;
+    }
+                      // ── Spores (ROOT) – a burst that slows to a stop and lingers as a field ──
+    case PAT_SPORES: {
+        float rx = bx + RANDOM_RADIAL_MARGIN + prand() % (int)(bw - 2.f * RANDOM_RADIAL_MARGIN);
+        float ry = by + RANDOM_RADIAL_MARGIN + prand() % (int)(bh - 2.f * RANDOM_RADIAL_MARGIN);
+        const int n = 10 + prand() % 5;
+        const float jitter = static_cast<float>(prand() % 360);
+        for (int i = 0; i < n; ++i) {
+            const float a = (jitter + i * (360.f / n)) * DEG2RAD;
+            const float v0 = spd * (0.7f + 0.12f * static_cast<float>(prand() % 6));
+            const float stopAt = 60.f + static_cast<float>(prand() % 100);   // each spore stops at its own distance
+            const float decel = -(v0 * v0) / (2.f * stopAt);
+            const float life = 2.f * stopAt / v0 + 3.f + 0.1f * static_cast<float>(prand() % 10);
+            attacks.push_back(Attack({ rx, ry }, { std::cos(a) * v0, std::sin(a) * v0 }, voidCol(pal::c(COL_PLAIN)),
+                BULLET_MEDIUM, false, false, tele, life, bDmg,
+                /*accel=*/decel, /*minSpd=*/0.f, /*maxSpd=*/v0));
+        }
+        if (currentPhase != PhaseType::VOID) {
+            addWarning(0, rx, BURST_WARN_SPAN, pal::c(COL_PLAIN), tele);
+            addWarning(1, rx, BURST_WARN_SPAN, pal::c(COL_PLAIN), tele);
+            addWarning(2, ry, BURST_WARN_SPAN, pal::c(COL_PLAIN), tele);
+            addWarning(3, ry, BURST_WARN_SPAN, pal::c(COL_PLAIN), tele);
+        }
+        break;
+    }
     }
 
     // Hard speed limit: no attack spawned this call may move faster than MAX_SPD,

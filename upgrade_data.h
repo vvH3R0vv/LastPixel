@@ -62,18 +62,25 @@ static std::array<UpgradeInfo, UPGRADE_COUNT> buildUpgradeTable() {
     I(UpgradeID::VANISH).notes = {
         "Untouchable, move at " + N(VANISH_MOVE_MUL * 100.f) + "% speed; aimed + homing shots miss you" };
     I(UpgradeID::ADAPTIVE).notes = {
-        "First hit of every phase: damage x" + N(ADAPTIVE_FIRST_MUL) + " (rounded up)",
-        "Every other hit: " + N(static_cast<float>(ADAPTIVE_REST_REDUCTION)) + " less damage (minimum 1)" };
+        "The first hit of every phase deals " + N(static_cast<float>(ADAPTIVE_FIRST_MAX_DMG)) + " damage at most",
+        "Every other hit does normal damage" };
     I(UpgradeID::BULWARK).notes = {
         "Shots deal +" + N(static_cast<float>(BULWARK_EXTRA_DMG)) + " damage (walls and slabs excluded)",
         "Slow zones are ignored, slabs crush you for 1 instead of pushing",
         "Panic and Last Frame trigger at 1 HP higher" };
-    I(UpgradeID::BURST).stats = { { "Orb pickup clears shots within", BURST_R, "px" } };
+    I(UpgradeID::BURST).stats = { { "Clears shots within", BURST_R, "px" }, { "Cooldown", BURST_CDS, "s" } };
+    I(UpgradeID::BURST).notes = {
+        "When you take a hit, a shockwave clears the shots around you",
+        "The cooldown starts when it fires" };
+    I(UpgradeID::MOMENTUM).stats = { { "Max combo", MOMENTUM_MAX_STACKS, "" } };
+    I(UpgradeID::MOMENTUM).notes = {
+        "+" + N(MOMENTUM_PER_STACK * 100.f) + "% orb charge per combo step",
+        "One step every " + N(MOMENTUM_STEP_TIME) + "s without a hit; a hit resets it" };
     I(UpgradeID::DIMENSIONAL).notes = {
         "Walls wrap you around to the opposite side",
-        "A wall touch still costs 1 HP (unless invincible)" };
+        "Touching a wall costs nothing" };
     I(UpgradeID::GLASS).notes = {
-        "Max HP is locked at " + N(static_cast<float>(GLASS_MAX_HP)) + " (anything above is lost)",
+        "Every hit deals x" + N(static_cast<float>(GLASS_DMG_MUL)) + " damage (walls too)",
         "Every orb gives x" + N(GLASS_ORB_MUL) + " charge" };
     I(UpgradeID::GRAZE).stats = { { "Heal chance per graze", GRAZE_HEAL_CHANCE, "%" } };
     I(UpgradeID::GRAZE).notes = {
@@ -112,9 +119,10 @@ static std::array<UpgradeInfo, UPGRADE_COUNT> buildUpgradeTable() {
     I(UpgradeID::RESILIENCE).stats = { { "Invincible after a hit", RES_INV, "s" } };
     I(UpgradeID::RESILIENCE).notes = {
         "Base is " + N(BASE_INVULN_TIME) + "s" };
-    I(UpgradeID::SCATTER).stats = { { "Extra mini orbs per orb spawn", SCATTER_MINI_ORBS, "" } };
+    I(UpgradeID::SCATTER).stats = { { "Total value of the 3 orbs", SCATTER_VALUE, "x" } };
     I(UpgradeID::SCATTER).notes = {
-        "Each mini orb is worth " + N(SCATTER_CHARGE_MUL * 100.f) + "% of a normal orb" };
+        "Every orb spawns as " + N(static_cast<float>(SCATTER_ORBS)) + " smaller orbs instead of one",
+        "Each is worth a third of the total" };
     I(UpgradeID::SCAVENGER).notes = {
         "Missed orbs shrink instead of vanishing",
         "They never despawn, but give less charge" };
@@ -127,6 +135,11 @@ static std::array<UpgradeInfo, UPGRADE_COUNT> buildUpgradeTable() {
     I(UpgradeID::TIME_BUFFER).stats = { { "Slow-down after a hit", BUFFER_DUR, "s" } };
     I(UpgradeID::TIME_BUFFER).notes = {
         "Game runs at " + N(BUFFER_SCALE * 100.f) + "% speed during it" };
+    I(UpgradeID::STIM).stats = { { "Duration", STIM_DUR, "s" }, { "Cooldown", STIM_CDS, "s" }, { "Move speed", STIM_SPEED, "%", 100.f } };
+    I(UpgradeID::STIM).notes = {
+        "Heals " + N(static_cast<float>(STIM_HEAL)) + " HP now (up to your max HP)",
+        "When it ends you lose " + N(static_cast<float>(STIM_COST)) + " HP (never below 1)",
+        "Orbs are worth " + N(STIM_ORB_MUL * 100.f) + "% while it lasts" };
     I(UpgradeID::ABSORB).stats = { { "Cooldown after use", ABSORB_COOLS, "s" }, { "Invincible after absorbing", ABSORB_IFRAMES, "s" } };
     I(UpgradeID::ABSORB).notes = {
         "Press to arm it: it stays armed until it absorbs ONE hit, healing you for its damage" };

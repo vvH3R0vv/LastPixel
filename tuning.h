@@ -19,8 +19,8 @@ inline constexpr float LUCKY_CHANCE[] = { 5.f, 8.f, 11.f };      // % chance to 
 inline constexpr float RES_INV[] = { 0.7f, 0.9f, 1.1f };    // invincibility after a hit (s)
 inline constexpr float INVIS_DUR[] = { 2.0f, 2.8f, 3.6f };    // how long Invisible lasts
 inline constexpr float INVIS_PERIOD[] = { 14.f, 12.f, 10.f };    // time between Invisible starts
-inline constexpr float BUFFER_DUR[] = { 0.3f, 0.45f, 0.6f };   // Time Buffer slow length (real seconds)
-inline constexpr float BUFFER_SCALE = 0.5f;                    // game speed during Time Buffer
+inline constexpr float BUFFER_DUR[] = { 0.6f, 0.9f, 1.2f };   // Time Buffer slow length (real seconds): a gentle slow-down that lasts longer
+inline constexpr float BUFFER_SCALE = 0.7f;                    // game speed during Time Buffer
 inline constexpr float LASTFRAME_SCALE[] = { 0.9f, 0.85f, 0.8f }; // game speed when one hit from death
 inline constexpr float ORB_FADE_START = 2000.f;                  // score where orbs start getting rarer
 inline constexpr float ORB_FADE_END = 3000.f;                  // score where orbs stop spawning entirely
@@ -77,17 +77,31 @@ inline constexpr float SHRINK_SCALE = 0.65f;                      // Shrink: pla
 inline constexpr float ORB_CHARGE_BASE = 25.f;                    // charge per orb with no Orb Charge (100 = one level-up)
 inline constexpr float ORB_CHARGE_STEP = 5.f;                     // ...plus this per Orb Charge level
 inline constexpr float GLASS_ORB_MUL = 2.f;                       // Glass: orbs give this much more charge
-inline constexpr int   GLASS_MAX_HP = 5;                          // Glass: max HP is locked here
+inline constexpr int   GLASS_DMG_MUL = 2;                         // Glass: every hit does this much more damage
 inline constexpr float REGEN_INTERVALS[] = { 5.f, 3.5f, 2.5f };   // HP Regen: seconds per HP per level
 inline constexpr float REGEN_BASE_INTERVAL = 9.f;                 // passive regen with no upgrade
 inline constexpr float SHIELD_START_RECHARGE[] = { 12.f, 9.f, 7.f };   // recharge when the shield is first picked / used
-inline constexpr float BURST_R[] = { 40.f, 56.f, 74.f };          // Burst: clear radius per level (px)
+inline constexpr float BURST_R[] = { 60.f, 85.f, 110.f };         // Burst: clear radius per level (px) - a shockwave when you are hit
+inline constexpr float BURST_CDS[] = { 25.f, 20.f, 15.f };        // Burst: cooldown per level (s), starts when it fires
 inline constexpr float ORB_PULL_SPEED = 34.f;                     // Orb Magnet: how fast orbs drift in (px/s)
 inline constexpr float BASE_INVULN_TIME = 0.5f;                   // invincibility after a hit with no Resilience (s)
 inline constexpr int   SCATTER_MINI_PER_LEVEL = 1;                // Scatter: extra mini orbs per level
-inline constexpr float ADAPTIVE_FIRST_MUL = 1.5f;                 // Adaptive: first hit of a phase x this (rounded up)
-inline constexpr int   ADAPTIVE_REST_REDUCTION = 1;               // ...every other hit does this much less
+inline constexpr int   ADAPTIVE_FIRST_MAX_DMG = 1;                // Adaptive: the first hit of every phase deals at most this much
 inline constexpr int   BULWARK_EXTRA_DMG = 1;                     // Bulwark: every shot does this much more
+
+// ── Reworked upgrades ──
+inline constexpr int   SCATTER_ORBS = 3;                          // Scatter: an orb spawns as this many smaller orbs...
+inline constexpr float SCATTER_ORB_SIZE = 8.f;                    // ...of this size (a normal orb is 12; 7 = a Scavenger-shrunk Scatter orb)
+inline constexpr float SCATTER_VALUE[3] = { 1.2f, 1.4f, 1.6f };   // ...worth this much in total (each is a third of it)
+inline constexpr float MOMENTUM_STEP_TIME = 4.f;                  // Momentum: seconds without a hit per combo step
+inline constexpr float MOMENTUM_MAX_STACKS[3] = { 5.f, 8.f, 12.f };   // Momentum: combo cap per level
+inline constexpr float MOMENTUM_PER_STACK = 0.05f;                // Momentum: +5% orb charge per combo step
+inline constexpr float STIM_DUR[3] = { 3.f, 4.f, 5.f };           // Stim: seconds of speed per level
+inline constexpr float STIM_CDS[3] = { 26.f, 22.f, 18.f };        // Stim: cooldown per level (s), counted from the moment you use it
+inline constexpr float STIM_SPEED[3] = { 1.25f, 1.35f, 1.45f };   // Stim: movement speed multiplier per level
+inline constexpr int   STIM_HEAL = 10;                            // Stim: HP healed on use (up to your max HP)
+inline constexpr int   STIM_COST = 5;                             // Stim: HP lost when the speed ends (never below 1)
+inline constexpr float STIM_ORB_MUL = 0.75f;                      // Stim: orbs are worth this much while the speed lasts
 
 // Per-level values the tooltips show (derived from the constants above, so nothing is typed twice)
 inline constexpr float ORB_CHARGE_PER_ORB[3] = { ORB_CHARGE_BASE + ORB_CHARGE_STEP, ORB_CHARGE_BASE + 2 * ORB_CHARGE_STEP, ORB_CHARGE_BASE + 3 * ORB_CHARGE_STEP };

@@ -26,13 +26,13 @@ void Game::orbBurst(int lvl) {
 
 bool Game::upgradeAvailable(UpgradeID id) const {
     if (!UPGRADE_DEFS[static_cast<int>(id)].enabled) return false;   // disabled in the table: never offered
-    if (isActiveUpgrade(id)) return false;          // actives come from the run-start pick (and can still be levelled up)
+    if (UPGRADE_DEFS[static_cast<int>(id)].active) return false;          // actives come from the run-start pick (and can still be levelled up)
     int cap = UPGRADE_DEFS[static_cast<int>(id)].cap;
     if (cap == 0) return true;
     return upgradeCounts[static_cast<int>(id)] < cap;
 }
 
-// Upgrades you own that have levels (enum order); shown on the upgrade screen
+// Upgrades you own that have levels (enum order); shown on the upgrade screen (view only - you level them up through the offers)
 static std::vector<UpgradeID> ownedUpgrades(const std::array<int, UPGRADE_COUNT>& counts) {
     std::vector<UpgradeID> out;
     for (int i = 0; i < UPGRADE_COUNT; ++i) {
@@ -43,30 +43,31 @@ static std::vector<UpgradeID> ownedUpgrades(const std::array<int, UPGRADE_COUNT>
     return out;
 }
 
-// Level-up options: 3 NEW upgrades + a permanent 4th option: regen
+// Level-up options: 5 random upgrades + a permanent 6th option: regen.
+// The random pool holds every upgrade that can still be taken - new ones AND ones you already own that are not maxed yet.
 void Game::buildChoices() {
-    UpgradeID bonus = UpgradeID::HP_REGEN;   // the 4th card is always regen (greyed out once it is maxed)
+    UpgradeID bonus = UpgradeID::HP_REGEN;   // the 6th card is always regen (greyed out once it is maxed)
 
     std::vector<UpgradeID> pool;
     for (int i = 0; i < UPGRADE_COUNT; ++i) {
         UpgradeID id = static_cast<UpgradeID>(i);
-        if (id == bonus || id == UpgradeID::HP_REGEN) continue;      // the 4th card covers these
-        if (!upgradeAvailable(id)) continue;
-        if (upgradeCounts[i] == 0 || UPGRADE_DEFS[i].cap == 0) pool.push_back(id);
+        if (id == bonus) continue;           // the 6th card covers it
+        if (!upgradeAvailable(id)) continue; // disabled, an active ability, or already maxed
+        pool.push_back(id);
     }
     if (gPowerArmed) {   // Power Draw: prefer upgrades that can actually take 2 levels
         std::vector<UpgradeID> dbl;
         for (UpgradeID id : pool) if (powerDoubles(upgradeCounts, id)) dbl.push_back(id);
-        if (dbl.size() >= 3) pool = dbl;
+        if (dbl.size() >= 5) pool = dbl;
     }
     for (int i = (int)pool.size() - 1; i > 0; --i) {
         int j = dropRand(i + 1);
         std::swap(pool[i], pool[j]);
     }
-    newCount = std::min(3, static_cast<int>(pool.size()));
-    for (int s2 = 0; s2 < 3; ++s2)
+    newCount = std::min(5, static_cast<int>(pool.size()));
+    for (int s2 = 0; s2 < 5; ++s2)
         currentChoices[s2] = (s2 < (int)pool.size()) ? pool[s2] : UpgradeID::HP_MAX;
-    currentChoices[3] = bonus;
+    currentChoices[5] = bonus;
 }
 
 // The quick-pick cards on the right are gone. Only [4] is used: the always-visible
@@ -86,7 +87,7 @@ std::vector<UpgradeID> Game::upgradeScreenItems() const {
     std::vector<UpgradeID> items;
     if (isChoosing && pendingUpgradeCount > 0) {
         for (int i = 0; i < newCount; ++i) items.push_back(currentChoices[i]);
-        items.push_back(currentChoices[3]);
+        items.push_back(currentChoices[5]);
     }
     int nNew = static_cast<int>(items.size());
     for (UpgradeID id : ownedUpgrades(upgradeCounts)) {
@@ -103,14 +104,17 @@ std::vector<sf::FloatRect> Game::getUpgradeScreenRects() const {
     const int COLS = UPSCREEN_COLS;
     const float W = UPSCREEN_CARD_W, H = UPSCREEN_CARD_H, GX = UPSCREEN_GAP_X, GY = UPSCREEN_GAP_Y;
     float x0 = (static_cast<float>(LW) - (COLS * W + (COLS - 1) * GX)) * 0.5f, y0 = UPSCREEN_Y;
-    int ownedRow0 = (newN > 0) ? 1 : 0;      // new upgrades fill row 0, owned ones start below
+    // The offers (6 cards) go first: one row if the grid is wide enough, otherwise two rows of 3, centred.
+    const int offerCols = (newN <= COLS) ? std::max(1, newN) : (newN + 1) / 2;
+    const int offerRows = (newN > 0) ? (newN + offerCols - 1) / offerCols : 0;
+    const float offerShift = (COLS - offerCols) * (W + GX) * 0.5f;
     std::vector<sf::FloatRect> rects;
     for (int i = 0; i < static_cast<int>(items.size()); ++i) {
-        int col, row;
-        if (i < newN) { col = i; row = 0; }
-        else { int j = i - newN; col = j % COLS; row = ownedRow0 + j / COLS; }
-        if (row >= UPSCREEN_MAX_ROWS) break;
-        rects.push_back(sf::FloatRect(sf::Vector2f(x0 + col * (W + GX), y0 + row * (H + GY)), sf::Vector2f(W, H)));
+        float px, row;
+        if (i < newN) { px = x0 + offerShift + (i % offerCols) * (W + GX); row = static_cast<float>(i / offerCols); }
+        else { int j = i - newN; px = x0 + (j % COLS) * (W + GX); row = static_cast<float>(offerRows + j / COLS); }
+        if (static_cast<int>(row) >= UPSCREEN_MAX_ROWS) break;
+        rects.push_back(sf::FloatRect(sf::Vector2f(px, y0 + row * (H + GY)), sf::Vector2f(W, H)));
     }
     return rects;
 }
@@ -144,6 +148,7 @@ void Game::upgradeScreenMove(int dx, int dy) {
 
 void Game::upgradeScreenPick() {
     if (!(isChoosing && pendingUpgradeCount > 0)) return;     // view only when nothing is ready
+    if (upgradeCursor < 0 || upgradeCursor >= upgradeScreenNewCount()) return;   // only the offered cards can be picked; owned upgrades are view only
     std::vector<UpgradeID> items = upgradeScreenItems();
     if (upgradeCursor < 0 || upgradeCursor >= static_cast<int>(items.size())) return;
     UpgradeID id = items[upgradeCursor];
@@ -183,8 +188,6 @@ void Game::applyUpgrade(UpgradeID id) {
         player.shape.setSize(newSize);
         break;
     }
-    case UpgradeID::GLASS:
-        player.maxHp = GLASS_MAX_HP; player.hp = std::min(player.hp, GLASS_MAX_HP); break;   // fragile, but orbs give double
     default: break;
     }
 }
@@ -209,15 +212,15 @@ void Game::resolveChoice(UpgradeID id) {
     }
 }
 
-// opt 1-3: the new upgrades, 4: the permanent regen/heal card, 5: open the upgrade screen
+// opt 1-5: the random offers, 6: the permanent regen card, 7: open the upgrade screen
 void Game::handleChoice(int opt) {
     if (isDead || isPaused || isUpgradeScreen) return;
-    if (opt == 5) { toggleUpgradeScreen(); return; }
+    if (opt == 7) { toggleUpgradeScreen(); return; }
     if (!isChoosing || pendingUpgradeCount <= 0) return;
     if (opt >= 1 && opt <= newCount)  resolveChoice(currentChoices[opt - 1]);
-    else if (opt == 4) {   // regen - unavailable once it is maxed
+    else if (opt == 6) {   // regen - unavailable once it is maxed
         const int ri = static_cast<int>(UpgradeID::HP_REGEN);
-        if (upgradeCounts[ri] < UPGRADE_DEFS[ri].cap) resolveChoice(currentChoices[3]);
+        if (upgradeCounts[ri] < UPGRADE_DEFS[ri].cap) resolveChoice(currentChoices[5]);
     }
 }
 
@@ -256,7 +259,7 @@ void Game::handleDraft(int opt) {
 
     if (draftStage == 0) {   // choose ONE active ability for this run
         if (slot < 0 || slot >= 8) return;
-        pickUpgrade(ACTIVE_UPGRADES[slot]);
+        pickUpgrade(DRAFT_ACTIVES[slot]);
         sfx(SND_PICK, 90.f);
 
         std::vector<UpgradeID> pool;   // then 6 random (non-active) upgrades, pick 2

@@ -30,7 +30,7 @@ static const PhaseDescProxy PHASE_DESC;
 // dark blue > purple > pink > white). Values are phase indices (the PhaseType order), so
 // the game logic, scores file and leaderboards are unaffected - this only changes the lists.
 static const int* const PHASE_ORDER = PHASE_DISPLAY_ORDER;   // colour-progression order (phase_data.h)
-static bool isPlaceholderPhase(int p) { return !PHASES[p].playable; }   // TIDE, THICKET: not playable yet   // TIDE, THICKET: not playable yet
+static bool isPlaceholderPhase(int p) { return !PHASES[p].playable; }   // a phase with playable = false is a placeholder
 
 // list position (0 = ALL PHASES, 1..10 = phases in display order)  <->  board index (0..10)
 static int boardAtPos(int pos) { return pos <= 0 ? 0 : PHASE_ORDER[pos - 1] + 1; }
@@ -148,7 +148,7 @@ MenuAction Menu::handleModeSelect(const sf::Event& ev) {
         case sf::Keyboard::Key::Down: modeSel = (modeSel + 1) % N;     uiBlip = true; break;
         case sf::Keyboard::Key::Enter: {
             const int p = PHASE_ORDER[modeSel];
-            if (isPlaceholderPhase(p)) { uiBlip = true; break; }   // TIDE / THICKET: not playable yet
+            if (isPlaceholderPhase(p)) { uiBlip = true; break; }   // placeholder phases are not playable
             ui::singlePhaseIdx = p; ui::singlePhase = true; ui::phasePicker = false; uiBlip = true;
             break;
         }
@@ -452,6 +452,9 @@ void Menu::drawControls(sf::RenderWindow& win, const sf::View& view) {
             sf::Vector2f(40.f, 374.f), 8, pal::c(70, 70, 90));
 }
 
+// The active abilities are the ones you pick at the start of a run (used with the active key).
+static bool isActiveId(int id) { return UPGRADE_DEFS[id].active; }
+
 // ── The game's name: big, loud and never still ───────────────────────────────────
 // Layers: a ring of glow in the accent colour, a cyan / pink RGB split that tears apart in short
 // glitch bursts every few seconds, and a white core that breathes. Small pixels drift up around it.
@@ -476,7 +479,7 @@ static void drawBigTitle(sf::RenderWindow& win, const sf::Font& font, float t, s
     const bool glitch = ph < 0.16f;                                   // a short burst every 2.8 s
     const float split = 2.6f + std::sin(t * 3.f) * 0.9f + (glitch ? 7.f : 0.f);
     const float jitter = glitch ? static_cast<float>((static_cast<int>(t * 60.f) % 3) - 1) * 2.5f : 0.f;
-    const float breathe = 0.012f * std::sin(t * 2.2f);
+    const float breathe = 0.f;   // the title no longer swells in and out (the glow, RGB split and glitch stay)
     for (int k = 0; k < 8; ++k) {                                     // glow ring
         const float a = k * 0.7853982f;
         layer(sf::Color(accent.r, accent.g, accent.b, 46), std::cos(a) * 4.f, std::sin(a) * 4.f, breathe);
@@ -655,27 +658,41 @@ void Menu::draw(sf::RenderWindow& win, const sf::View& view) {
             float ix = RP + 8.f;
             std::string u = top[i].upgrades;
             if (u == "CLASSIC") drawText(win, "CLASSIC", sf::Vector2f(ix, ly), 8, pal::CYAN());   // classic runs have no upgrades
-            size_t pos = 0;
-            int shown = 0;
-            while (pos < u.size() && shown < 18) {
-                size_t comma = u.find(',', pos);
-                std::string tok = u.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos);
-                pos = (comma == std::string::npos) ? u.size() : comma + 1;
-                size_t colon = tok.find(':');
-                if (colon == std::string::npos) continue;
-                int id = std::atoi(tok.substr(0, colon).c_str());
-                if (id < 0 || id >= UPGRADE_COUNT) continue;
-                drawIcon(win, static_cast<UpgradeID>(id), sf::Vector2f(ix, ly), 8.f, iconColor(static_cast<UpgradeID>(id)));
-                int lvlShown = std::clamp(std::atoi(tok.substr(colon + 1).c_str()), 1, 3);   // level pips under the icon
-                if (UPGRADE_DEFS[id].cap <= 1) lvlShown = 0;   // 1/1 upgrades get no dots at all
-                for (int d = 0; d < lvlShown; ++d) {
-                    sf::RectangleShape dot(sf::Vector2f(2.f, 2.f));
-                    dot.setPosition(sf::Vector2f(ix + 1.f + d * 3.f, ly + 10.f));
-                    dot.setFillColor(pal::c(255, 210, 60));
-                    win.draw(dot);
+            // Two passes over the saved list: the active ability first, then a thin divider, then the passives
+            for (int pass = 0; pass < 2; ++pass) {
+                const bool wantActive = (pass == 0);
+                size_t pos = 0;
+                int shown = 0;
+                bool drewAny = false;
+                while (pos < u.size() && shown < 18) {
+                    size_t comma = u.find(',', pos);
+                    std::string tok = u.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos);
+                    pos = (comma == std::string::npos) ? u.size() : comma + 1;
+                    size_t colon = tok.find(':');
+                    if (colon == std::string::npos) continue;
+                    int id = std::atoi(tok.substr(0, colon).c_str());
+                    if (id < 0 || id >= UPGRADE_COUNT) continue;
+                    if (isActiveId(id) != wantActive) continue;
+                    drawIcon(win, static_cast<UpgradeID>(id), sf::Vector2f(ix, ly), 8.f, iconColor(static_cast<UpgradeID>(id)));
+                    int lvlShown = std::clamp(std::atoi(tok.substr(colon + 1).c_str()), 1, 3);   // level pips under the icon
+                    if (UPGRADE_DEFS[id].cap <= 1) lvlShown = 0;   // 1/1 upgrades get no dots at all
+                    for (int d = 0; d < lvlShown; ++d) {
+                        sf::RectangleShape dot(sf::Vector2f(2.f, 2.f));
+                        dot.setPosition(sf::Vector2f(ix + 1.f + d * 3.f, ly + 10.f));
+                        dot.setFillColor(pal::c(255, 210, 60));
+                        win.draw(dot);
+                    }
+                    ix += 10.f;
+                    ++shown;
+                    drewAny = true;
                 }
-                ix += 10.f;
-                ++shown;
+                if (wantActive && drewAny) {   // divider between the active ability and the passives
+                    sf::RectangleShape div(sf::Vector2f(1.f, 11.f));
+                    div.setPosition(sf::Vector2f(ix + 1.f, ly - 1.f));
+                    div.setFillColor(pal::c(255, 255, 255, 70));
+                    win.draw(div);
+                    ix += 6.f;
+                }
             }
 
             if (i < (int)top.size() - 1 && i < 7) {

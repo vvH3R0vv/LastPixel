@@ -40,6 +40,7 @@ inline sf::Color iconColor(UpgradeID id) {
     case UpgradeID::SCAVENGER:   return pal::c(230, 200, 90);
     case UpgradeID::GLASS:       return pal::c(190, 235, 255);
     case UpgradeID::ABSORB:      return pal::c(90, 230, 120);
+    case UpgradeID::STIM:        return pal::c(255, 170, 60);
     default:                     return pal::c(200, 200, 200);
     }
 }
@@ -123,8 +124,8 @@ inline void drawIcon(sf::RenderWindow& win, UpgradeID id, sf::Vector2f p, float 
         O(0.05f, 0.05f, 0.90f, 0.90f); O(0.28f, 0.28f, 0.44f, 0.44f); R(0.46f, 0.46f, 0.08f, 0.08f); break;
     case UpgradeID::GRAZE:                                          // square brushing a line
         R(0.12f, 0.38f, 0.26f, 0.26f); L(0.58f, 0.08f, 0.58f, 0.92f); break;
-    case UpgradeID::SCATTER:                                        // one big, two small
-        C(0.34f, 0.50f, 0.22f, true); C(0.78f, 0.28f, 0.10f, true); C(0.78f, 0.72f, 0.10f, true); break;
+    case UpgradeID::SCATTER:                                        // one orb split into three
+        C(0.30f, 0.32f, 0.15f, true); C(0.70f, 0.32f, 0.15f, true); C(0.50f, 0.72f, 0.15f, true); break;
     case UpgradeID::ORB_MAGNET:                                     // lines pulling to an orb
         R(0.05f, 0.18f, 0.16f, 0.09f); R(0.05f, 0.455f, 0.34f, 0.09f); R(0.05f, 0.73f, 0.16f, 0.09f);
         C(0.76f, 0.50f, 0.16f, true); break;
@@ -173,6 +174,9 @@ inline void drawIcon(sf::RenderWindow& win, UpgradeID id, sf::Vector2f p, float 
         O(0.14f, 0.08f, 0.72f, 0.84f); L(0.36f, 0.08f, 0.56f, 0.46f); L(0.56f, 0.46f, 0.44f, 0.92f); break;
     case UpgradeID::ABSORB:                                         // plus inside a ring: "take it in as health"
         C(0.50f, 0.50f, 0.46f, false); R(0.43f, 0.22f, 0.14f, 0.56f); R(0.22f, 0.43f, 0.56f, 0.14f); break;
+    case UpgradeID::STIM:                                           // a plus over speed bars
+        R(0.43f, 0.06f, 0.14f, 0.42f); R(0.29f, 0.20f, 0.42f, 0.14f);
+        R(0.10f, 0.62f, 0.55f, 0.10f); R(0.30f, 0.80f, 0.60f, 0.10f); break;
     default:
         O(0.20f, 0.20f, 0.60f, 0.60f); break;
     }

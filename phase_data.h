@@ -28,7 +28,11 @@ enum Pat : int {
     PAT_TOXIC_ZONES = 28,          // BLIGHT
     PAT_ECHO_SHOTS = 29,           // ECHO
     PAT_BOX_SPLIT = 30,
-    PAT_AIMED_LASER = 32           // STORM: locks onto where you stand
+    PAT_AIMED_LASER = 32,          // STORM: locks onto where you stand
+    PAT_TIDE_WAVE = 33,            // TIDE: a wall of shots with a wavy front and one gap
+    PAT_TIDE_RIPPLE = 34,          // TIDE: rings that follow each other out from one point
+    PAT_ROOT_GROW = 35,            // ROOT: thin roots creep in from an edge, stop and linger
+    PAT_SPORES = 36                // ROOT: a burst of shots that slow to a stop and linger
 };
 
 struct PhaseDef {
@@ -39,7 +43,7 @@ struct PhaseDef {
     std::vector<int> pool;       // patterns this phase draws from; a repeated entry = a higher chance
 };
 
-// Index = PhaseType (BLITZ, LASER, HUNT, SIEGE, FRACTURE, VOID, BLIGHT, ECHO, TIDE, THICKET)
+// Index = PhaseType (BLITZ, LASER, HUNT, SIEGE, FRACTURE, VOID, BLIGHT, ECHO, TIDE, ROOT)
 inline const std::array<PhaseDef, 10> PHASES = { {
     { "TEARS",    "bullet rain + scatter",  pal::CYAN(),   true,
         { PAT_WALL_RAIN_TOP, PAT_WALL_RAIN_BOTTOM, PAT_WALL_RAIN_LEFT, PAT_WALL_RAIN_RIGHT, PAT_RADIAL_8,
@@ -52,13 +56,15 @@ inline const std::array<PhaseDef, 10> PHASES = { {
     { "SIEGE",    "push walls + mines",     pal::ORANGE(), true,
         { PAT_PUSH_SIDES, PAT_PUSH_RAIN, PAT_PUSH_CORRIDORS, PAT_MINES, PAT_DOOR_WALL, PAT_DOOR_WALL, PAT_CASCADE, PAT_COMB } },
     { "FRACTURE", "splitting + bouncing",   pal::PURPLE(), true,
-        { PAT_ACCEL_FAN, PAT_ACCEL_FAN, PAT_RICOCHET, PAT_SPLITTER, PAT_BOX_SPLIT } },
+        { PAT_RICOCHET, PAT_SPLITTER, PAT_BOX_SPLIT } },
     { "VOID",     "ricochet + snipes",      pal::PALE(),   true,
         { PAT_CORNER_SHOTS, PAT_CORNER_SHOTS, PAT_HOMING_TRIO, PAT_RICOCHET } },
     { "BLIGHT",   "toxic zones, no regen",  pal::GREEN(),  true,  { PAT_TOXIC_ZONES } },
     { "ECHO",     "tight box + snipes",     pal::PINK(),   true,  { PAT_ECHO_SHOTS } },
-    { "TIDE",     "coming soon",            pal::DKBLUE(),  false, {} },   // placeholder (dark blue)
-    { "THICKET",  "coming soon",            pal::DKGREEN(), false, {} },   // placeholder (dark green)
+    { "TIDE",     "waves + ripples",        pal::DKBLUE(),  true,
+        { PAT_TIDE_WAVE, PAT_TIDE_WAVE, PAT_TIDE_WAVE, PAT_TIDE_RIPPLE, PAT_TIDE_RIPPLE } },
+    { "ROOT",     "roots + spores",         pal::DKGREEN(), true,
+        { PAT_ROOT_GROW, PAT_ROOT_GROW, PAT_ROOT_GROW, PAT_SPORES, PAT_SPORES } },
 } };
 
 // Order the phases are listed in the menu: a colour progression (red > orange > yellow > green >

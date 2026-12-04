@@ -55,7 +55,7 @@ struct ActiveBar {
 };
 static ActiveBar activeBarOf(const Game& g) {
     ActiveBar a;
-    for (UpgradeID id : ACTIVE_UPGRADES) {
+    for (const UpgradeID id : DRAFT_ACTIVES) {
         const int idx = static_cast<int>(id), lvl = g.upgradeCounts[idx];
         if (lvl <= 0) continue;
         const int ti = std::min(lvl - 1, 2);
@@ -74,6 +74,7 @@ static ActiveBar activeBarOf(const Game& g) {
         case UpgradeID::SACRIFICE:   a.col = pal::RED(); a.ready = g.player.maxHp > SACRIFICE_HP_COST; a.frac = a.ready ? 1.f : 0.f; break;
         case UpgradeID::CLEAR:       cooldown(gClearCd, CLEAR_CDS[ti], pal::WHITE()); break;
         case UpgradeID::MIRROR:      if (gMirrorTimer > 0.f) running(gMirrorTimer, MIRROR_DUR[ti], pal::CYAN()); else cooldown(gMirrorCd, MIRROR_CDS[ti], pal::CYAN()); break;
+        case UpgradeID::STIM:        if (g.stimTimer > 0.f) running(g.stimTimer, STIM_DUR[ti], pal::c(255, 170, 60)); else cooldown(g.stimCd, STIM_CDS[ti], pal::c(255, 170, 60)); break;
         case UpgradeID::VANISH:      if (gVanishTimer > 0.f) running(gVanishTimer, VANISH_DUR[ti], pal::PALE()); else cooldown(gVanishCd, VANISH_CDS[ti], pal::PURPLE()); break;
         case UpgradeID::ABSORB:      if (gAbsorbArmed) { running(1.f, 1.f, pal::GREEN()); a.note = "ARMED"; }
                               else cooldown(gAbsorbCd, ABSORB_COOLS[ti], pal::GREEN()); break;
@@ -143,8 +144,8 @@ void Game::draw(sf::RenderWindow& win, sf::View gameView) {
                 T(UPGRADE_DEFS[idx].name, cx + 27.f, cy + 7.f, 8.f, maxed ? GREYC : pal::c(235, 235, 245));
                 if (cap == 0) T("FREE", cx + 5.f, cy + rects[i].size.y - 14.f, 8.f, GOLDC);
                 else drawLevelPreview(win, sf::Vector2f(cx + 8.f, cy + rects[i].size.y - 9.f), cap, lvl,
-                    (maxed || !canPick) ? 0 : (dbl ? 2 : 1), maxed ? GREYC : GOLDC, 0.95f);
-                if (isNewItem && !maxed) T("NEW", cx + rects[i].size.x - 5.f, cy + rects[i].size.y - 14.f, 7.f, GOLDC, 2);
+                    (maxed || !canPick || !isNewItem) ? 0 : (dbl ? 2 : 1), maxed ? GREYC : GOLDC, 0.95f);
+                if (isNewItem && !maxed && lvl == 0) T("NEW", cx + rects[i].size.x - 5.f, cy + rects[i].size.y - 14.f, 7.f, GOLDC, 2);
             }
 
             if (items.empty())
@@ -202,7 +203,7 @@ void Game::draw(sf::RenderWindow& win, sf::View gameView) {
 
             auto rects = getDraftCardRects();
             for (int i = 0; i < draftCardCount(); ++i) {
-                UpgradeID did = (draftStage == 0) ? ACTIVE_UPGRADES[i] : draftChoices[i];
+                UpgradeID did = (draftStage == 0) ? DRAFT_ACTIVES[i] : draftChoices[i];
                 int idx = static_cast<int>(did);
                 int cap = UPGRADE_DEFS[idx].cap;
                 bool taken = (draftStage == 0) ? false : draftTaken[i];
@@ -248,6 +249,29 @@ void Game::draw(sf::RenderWindow& win, sf::View gameView) {
         me.setFillColor(pal::c(255, 80, 200));
         win.draw(me);
         return;
+    }
+
+    // ── Outer background: a very dark wash of the phase colour (it eases over when the phase changes) ──
+    {
+        static float bgR = 0.f, bgG = 0.f, bgB = 0.f;
+        static sf::Clock bgClock;
+        const float bdt = std::min(bgClock.restart().asSeconds(), 0.1f);
+        const float ease = 1.f - std::exp(-3.f * bdt);
+        const float STRENGTH = 0.09f;                       // how much of the phase colour shows: keep it slight
+        const sf::Color tc = phaseColor();
+        bgR += (tc.r * STRENGTH - bgR) * ease;
+        bgG += (tc.g * STRENGTH - bgG) * ease;
+        bgB += (tc.b * STRENGTH - bgB) * ease;
+        sf::RectangleShape wash(sf::Vector2f(8000.f, 8000.f));   // far larger than the view: also fills any letterbox
+        wash.setPosition(sf::Vector2f(-4000.f, -4000.f));
+        wash.setFillColor(sf::Color(static_cast<uint8_t>(bgR + 0.5f), static_cast<uint8_t>(bgG + 0.5f), static_cast<uint8_t>(bgB + 0.5f)));
+        win.draw(wash);
+        // the arena itself stays black, so shots read the same in every phase
+        const sf::FloatRect inner = (gSplitTimer > 0.f) ? NORMAL_BOX : box;
+        sf::RectangleShape arena(inner.size);
+        arena.setPosition(inner.position);
+        arena.setFillColor(sf::Color::Black);
+        win.draw(arena);
     }
 
     // ── Charge bar ────────────────────────────────────────────────────────────
@@ -799,6 +823,10 @@ void Game::draw(sf::RenderWindow& win, sf::View gameView) {
             }
             };
         edgeGlow(pal::c(70, 255, 110), std::max(0.f, gLuckyFlash / 0.5f), 38.f);   // Lucky negated a hit
+        // An upgrade was reached (the waiting count went up): same flash, in yellow. gPendingPop runs 1 -> 0 over 0.9 s,
+        // so this uses its first 0.5 s to match the 0.5 s Lucky flash.
+        if (gPendingDelta > 0 && gPendingPop > 0.f)
+            edgeGlow(pal::c(255, 215, 40), std::max(0.f, (gPendingPop - 0.4444f) / 0.5556f), 38.f);
         edgeGlow(pal::c(255, 40, 40), gHitGlow, 36.f);
     }
 
@@ -858,169 +886,192 @@ void Game::draw(sf::RenderWindow& win, sf::View gameView) {
             drawBar(8.f, static_cast<float>(LH) - 7.f, static_cast<float>(LW) - 16.f, phaseTimer / 25.f, pCol);
         }
 
-        // ── Upgrade panel ──
+        // ── Ability panels: the active ability (picked at the start of the run, used with its key), then the passives ──
         const float UY = PY + 48.f + 8.f;
         const float ROW_H = 24.f;
         const float MAX_Y = 356.f;
-        std::vector<int> owned;
+        std::vector<int> ownedActive, ownedPassive;
         for (int i = 0; i < UPGRADE_COUNT; ++i)
-            if (upgradeCounts[i] > 0 && UPGRADE_DEFS[i].cap > 0) owned.push_back(i);
+            if (upgradeCounts[i] > 0 && UPGRADE_DEFS[i].cap > 0)
+                (UPGRADE_DEFS[i].active ? ownedActive : ownedPassive).push_back(i);
 
-        int maxRows = static_cast<int>((MAX_Y - (UY + 14.f)) / ROW_H);
-        int shown = std::min(static_cast<int>(owned.size()), maxRows);
-        drawBox(UY, 16.f + std::max(1, shown) * ROW_H - 4.f, pal::c(180, 180, 255));
-        txt("UPGRADES", PX + 5.f, UY + 4.f, 7.f, DIMC);
-        if (owned.empty())
-            txt(classic ? "classic mode" : "none yet", PX + 5.f, UY + 16.f, 8.f, pal::c(80, 80, 100));
+        auto drawSection = [&](const std::vector<int>& owned, float top, const std::string& title, const char* emptyText, sf::Color boxCol) -> float {
+            int maxRows = static_cast<int>((MAX_Y - (top + 14.f)) / ROW_H);
+            int shown = std::max(0, std::min(static_cast<int>(owned.size()), maxRows));
+            const float boxH = 16.f + std::max(1, shown) * ROW_H - 4.f;
+            drawBox(top, boxH, boxCol);
+            txt(title, PX + 5.f, top + 4.f, 7.f, DIMC);
+            if (owned.empty())
+                txt(emptyText, PX + 5.f, top + 16.f, 8.f, pal::c(80, 80, 100));
 
+            for (int r = 0; r < shown; ++r) {
+                int idx = owned[r];
+                UpgradeID id = static_cast<UpgradeID>(idx);
+                int lvl = upgradeCounts[idx];
+                int cap = UPGRADE_DEFS[idx].cap;
+                int ti = std::min(lvl - 1, 2);
+                float ry = top + 14.f + r * ROW_H;
 
-        for (int r = 0; r < shown; ++r) {
-            int idx = owned[r];
-            UpgradeID id = static_cast<UpgradeID>(idx);
-            int lvl = upgradeCounts[idx];
-            int cap = UPGRADE_DEFS[idx].cap;
-            int ti = std::min(lvl - 1, 2);
-            float ry = UY + 14.f + r * ROW_H;
+                std::string st;
+                sf::Color sc(200, 200, 200);
+                float frac = -1.f;
 
-            std::string st;
-            sf::Color sc(200, 200, 200);
-            float frac = -1.f;
+                switch (id) {
+                case UpgradeID::SHIELD:
+                    if (shieldActive) { st = "READY"; sc = pal::c(80, 200, 255); }
+                    else { st = secs(shieldRecharge); sc = pal::c(80, 120, 180); }
+                    break;
+                case UpgradeID::DODGE_ROLL:
+                    if (dodgeActive) { st = "ROLLING"; sc = pal::c(200, 255, 100); }
+                    else if (dodgeCooldown > 0.f) {
+                        st = secs(dodgeCooldown); sc = pal::c(80, 160, 80);
+                        frac = 1.f - dodgeCooldown / DODGE_COOLS[ti];
+                    }
+                    else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::c(100, 255, 120); }
+                    break;
+                case UpgradeID::PHASE_STEP:
+                    if (phaseStepCooldown > 0.f) {
+                        st = secs(phaseStepCooldown); sc = pal::c(140, 60, 180);
+                        frac = 1.f - phaseStepCooldown / STEP_COOLS[ti];
+                    }
+                    else if (gStepPlaced) { st = "RECALL"; sc = pal::c(230, 140, 255); }
+                    else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "] MARK"; sc = pal::c(200, 80, 255); }
+                    break;
+                case UpgradeID::VANISH:
+                    if (gVanishTimer > 0.f) {
+                        st = "HIDDEN"; sc = pal::c(190, 170, 255);
+                        frac = gVanishTimer / VANISH_DUR[ti];
+                    }
+                    else if (gVanishCd > 0.f) {
+                        st = secs(gVanishCd); sc = pal::c(110, 100, 150);
+                        frac = 1.f - gVanishCd / VANISH_CDS[ti];
+                    }
+                    else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::c(215, 200, 255); }
+                    break;
+                case UpgradeID::BULLET_TIME:
+                    if (bulletTimeActive) {
+                        st = "ACTIVE"; sc = pal::c(100, 180, 255);
+                        frac = bulletTimeTimer / BT_DURATIONS[ti];
+                    }
+                    else if (bulletTimeCooldown > 0.f) {
+                        st = secs(bulletTimeCooldown); sc = pal::c(60, 100, 180);
+                        frac = 1.f - bulletTimeCooldown / BT_COOLS[ti];
+                    }
+                    else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::c(80, 160, 255); }
+                    break;
+                case UpgradeID::SACRIFICE:
+                    if (player.maxHp > SACRIFICE_HP_COST) { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::c(220, 80, 80); }
+                    else { st = "MIN HP"; sc = pal::c(100, 100, 100); }
+                    break;
+                case UpgradeID::LAST_STAND:
+                    if (lastStandUsed) { st = "USED";  sc = pal::c(100, 100, 100); }
+                    else { st = "READY"; sc = pal::c(255, 80, 80); }
+                    break;
+                case UpgradeID::PHASE_SIGHT:
+                    if (phaseSightTimer > 0.f) {
+                        st = "SAFE " + secs(phaseSightTimer); sc = pal::c(255, 255, 255);
+                        frac = phaseSightTimer / PS_DURATIONS[ti];
+                    }
+                    else { st = "PHASE END"; sc = pal::c(120, 120, 140); }
+                    break;
+                case UpgradeID::CLEAR:
+                    if (gClearCd > 0.f) {
+                        st = secs(gClearCd); sc = pal::c(150, 150, 150);
+                        frac = 1.f - gClearCd / CLEAR_CDS[ti];
+                    }
+                    else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::c(255, 255, 255); }
+                    break;
+                case UpgradeID::GRAZE:
+                    st = "x" + std::to_string(gGrazes) + " +" + std::to_string(gGrazeHeals) + "HP"; sc = pal::c(255, 220, 120);
+                    break;
+                case UpgradeID::ABSORB:
+                    if (gAbsorbArmed) {
+                        st = "ARMED"; sc = pal::GREEN();
+                        frac = 1.f;
+                    }
+                    else if (gAbsorbCd > 0.f) {
+                        st = secs(gAbsorbCd); sc = pal::c(60, 140, 80);
+                        frac = 1.f - gAbsorbCd / ABSORB_COOLS[ti];
+                    }
+                    else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::GREEN(); }
+                    break;
+                case UpgradeID::MIRROR:
+                    if (gMirrorTimer > 0.f) {
+                        st = "ACTIVE"; sc = pal::c(210, 225, 255);
+                        frac = gMirrorTimer / MIRROR_DUR[ti];
+                    }
+                    else if (gMirrorCd > 0.f) {
+                        st = secs(gMirrorCd); sc = pal::c(120, 130, 160);
+                        frac = 1.f - gMirrorCd / MIRROR_CDS[ti];
+                    }
+                    else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::c(235, 242, 255); }
+                    break;
+                case UpgradeID::MOMENTUM: {
+                    const int mx = static_cast<int>(MOMENTUM_MAX_STACKS[std::min(std::max(lvl, 1) - 1, 2)]);
+                    st = "x" + std::to_string(momentumStacks); sc = pal::c(255, 210, 90);
+                    frac = (momentumStacks >= mx) ? 1.f : momentumTimer / MOMENTUM_STEP_TIME;
+                    break;
+                }
+                case UpgradeID::BURST:
+                    if (burstCd > 0.f) { st = secs(burstCd); sc = pal::c(160, 140, 80); frac = 1.f - burstCd / BURST_CDS[std::min(std::max(lvl, 1) - 1, 2)]; }
+                    else { st = "READY"; sc = pal::c(255, 230, 120); }
+                    break;
+                case UpgradeID::STIM:
+                    if (stimTimer > 0.f) {
+                        st = "FAST"; sc = pal::c(255, 190, 90);
+                        frac = stimTimer / STIM_DUR[ti];
+                    }
+                    else if (stimCd > 0.f) {
+                        st = secs(stimCd); sc = pal::c(160, 110, 60);
+                        frac = 1.f - stimCd / STIM_CDS[ti];
+                    }
+                    else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::c(255, 190, 90); }
+                    break;
+                case UpgradeID::PANIC:
+                    if (gPanicActive) { st = "PANIC!"; sc = pal::c(255, 70, 70); }
+                    else { st = "ARMED";  sc = pal::c(150, 90, 90); }
+                    break;
+                case UpgradeID::LUCKY:
+                    st = std::to_string(static_cast<int>(LUCKY_CHANCE[ti])) + "%"; sc = pal::c(120, 230, 120);
+                    break;
+                case UpgradeID::INVISIBLE:
+                    if (gInvisTimer > 0.f) {
+                        st = "HIDDEN"; sc = pal::c(205, 205, 255);
+                        frac = gInvisTimer / INVIS_DUR[ti];
+                    }
+                    else {
+                        st = secs(gInvisCd); sc = pal::c(110, 110, 150);
+                        frac = 1.f - gInvisCd / INVIS_PERIOD[ti];
+                    }
+                    break;
+                case UpgradeID::ADAPTIVE:
+                    if (!gAdaptiveUsed) { st = "1ST: MAX 1"; sc = pal::c(255, 170, 80); }
+                    else { st = "USED";   sc = pal::c(100, 100, 100); }
+                    break;
+                case UpgradeID::BULWARK:
+                    st = "+1 DMG"; sc = pal::c(255, 120, 120);
+                    break;
+                case UpgradeID::POWER_DRAW:
+                    if (gPowerArmed) { st = "NEXT x2"; sc = pal::c(255, 200, 60); }
+                    else { st = "USED";    sc = pal::c(100, 100, 100); }
+                    break;
+                default: break;
+                }
 
-            switch (id) {
-            case UpgradeID::SHIELD:
-                if (shieldActive) { st = "READY"; sc = pal::c(80, 200, 255); }
-                else { st = secs(shieldRecharge); sc = pal::c(80, 120, 180); }
-                break;
-            case UpgradeID::DODGE_ROLL:
-                if (dodgeActive) { st = "ROLLING"; sc = pal::c(200, 255, 100); }
-                else if (dodgeCooldown > 0.f) {
-                    st = secs(dodgeCooldown); sc = pal::c(80, 160, 80);
-                    frac = 1.f - dodgeCooldown / DODGE_COOLS[ti];
-                }
-                else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::c(100, 255, 120); }
-                break;
-            case UpgradeID::PHASE_STEP:
-                if (phaseStepCooldown > 0.f) {
-                    st = secs(phaseStepCooldown); sc = pal::c(140, 60, 180);
-                    frac = 1.f - phaseStepCooldown / STEP_COOLS[ti];
-                }
-                else if (gStepPlaced) { st = "RECALL"; sc = pal::c(230, 140, 255); }
-                else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "] MARK"; sc = pal::c(200, 80, 255); }
-                break;
-            case UpgradeID::VANISH:
-                if (gVanishTimer > 0.f) {
-                    st = "HIDDEN"; sc = pal::c(190, 170, 255);
-                    frac = gVanishTimer / VANISH_DUR[ti];
-                }
-                else if (gVanishCd > 0.f) {
-                    st = secs(gVanishCd); sc = pal::c(110, 100, 150);
-                    frac = 1.f - gVanishCd / VANISH_CDS[ti];
-                }
-                else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::c(215, 200, 255); }
-                break;
-            case UpgradeID::BULLET_TIME:
-                if (bulletTimeActive) {
-                    st = "ACTIVE"; sc = pal::c(100, 180, 255);
-                    frac = bulletTimeTimer / BT_DURATIONS[ti];
-                }
-                else if (bulletTimeCooldown > 0.f) {
-                    st = secs(bulletTimeCooldown); sc = pal::c(60, 100, 180);
-                    frac = 1.f - bulletTimeCooldown / BT_COOLS[ti];
-                }
-                else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::c(80, 160, 255); }
-                break;
-            case UpgradeID::SACRIFICE:
-                if (player.maxHp > SACRIFICE_HP_COST) { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::c(220, 80, 80); }
-                else { st = "MIN HP"; sc = pal::c(100, 100, 100); }
-                break;
-            case UpgradeID::LAST_STAND:
-                if (lastStandUsed) { st = "USED";  sc = pal::c(100, 100, 100); }
-                else { st = "READY"; sc = pal::c(255, 80, 80); }
-                break;
-            case UpgradeID::PHASE_SIGHT:
-                if (phaseSightTimer > 0.f) {
-                    st = "SAFE " + secs(phaseSightTimer); sc = pal::c(255, 255, 255);
-                    frac = phaseSightTimer / PS_DURATIONS[ti];
-                }
-                else { st = "PHASE END"; sc = pal::c(120, 120, 140); }
-                break;
-            case UpgradeID::MOMENTUM: {
-                float maxBonus = 0.15f * lvl;
-                st = "+" + std::to_string(static_cast<int>(momentumSpeed * 100.f + 0.5f)) + "%";
-                sc = pal::c(255, 160, 40);
-                frac = momentumSpeed / maxBonus;
-                break;
+                drawIcon(win, id, sf::Vector2f(PX + 5.f, ry + 2.f), 14.f, iconColor(id));
+                txt(UPGRADE_DEFS[idx].name, PX + 22.f, ry, 8.f, pal::c(225, 225, 235));
+
+                drawLevelDots(win, sf::Vector2f(PX + 22.f, ry + 14.f), cap, lvl, GOLDC, 0.8f);
+                if (!st.empty()) txt(st, PX + PW - 5.f, ry + 10.f, 7.f, sc, true);
+                if (frac >= 0.f) drawBar(PX + 5.f, ry + 19.f, PW - 10.f, frac, sc);
             }
-            case UpgradeID::CLEAR:
-                if (gClearCd > 0.f) {
-                    st = secs(gClearCd); sc = pal::c(150, 150, 150);
-                    frac = 1.f - gClearCd / CLEAR_CDS[ti];
-                }
-                else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::c(255, 255, 255); }
-                break;
-            case UpgradeID::GRAZE:
-                st = "x" + std::to_string(gGrazes) + " +" + std::to_string(gGrazeHeals) + "HP"; sc = pal::c(255, 220, 120);
-                break;
-            case UpgradeID::ABSORB:
-                if (gAbsorbArmed) {
-                    st = "ARMED"; sc = pal::GREEN();
-                    frac = 1.f;
-                }
-                else if (gAbsorbCd > 0.f) {
-                    st = secs(gAbsorbCd); sc = pal::c(60, 140, 80);
-                    frac = 1.f - gAbsorbCd / ABSORB_COOLS[ti];
-                }
-                else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::GREEN(); }
-                break;
-            case UpgradeID::MIRROR:
-                if (gMirrorTimer > 0.f) {
-                    st = "ACTIVE"; sc = pal::c(210, 225, 255);
-                    frac = gMirrorTimer / MIRROR_DUR[ti];
-                }
-                else if (gMirrorCd > 0.f) {
-                    st = secs(gMirrorCd); sc = pal::c(120, 130, 160);
-                    frac = 1.f - gMirrorCd / MIRROR_CDS[ti];
-                }
-                else { st = "[" + keys::keyName(keys::get(Act::ACTIVE)) + "]"; sc = pal::c(235, 242, 255); }
-                break;
-            case UpgradeID::PANIC:
-                if (gPanicActive) { st = "PANIC!"; sc = pal::c(255, 70, 70); }
-                else { st = "ARMED";  sc = pal::c(150, 90, 90); }
-                break;
-            case UpgradeID::LUCKY:
-                st = std::to_string(static_cast<int>(LUCKY_CHANCE[ti])) + "%"; sc = pal::c(120, 230, 120);
-                break;
-            case UpgradeID::INVISIBLE:
-                if (gInvisTimer > 0.f) {
-                    st = "HIDDEN"; sc = pal::c(205, 205, 255);
-                    frac = gInvisTimer / INVIS_DUR[ti];
-                }
-                else {
-                    st = secs(gInvisCd); sc = pal::c(110, 110, 150);
-                    frac = 1.f - gInvisCd / INVIS_PERIOD[ti];
-                }
-                break;
-            case UpgradeID::ADAPTIVE:
-                if (!gAdaptiveUsed) { st = "1ST x1.5"; sc = pal::c(255, 170, 80); }
-                else { st = "-1 DMG";   sc = pal::c(120, 220, 120); }
-                break;
-            case UpgradeID::BULWARK:
-                st = "+1 DMG"; sc = pal::c(255, 120, 120);
-                break;
-            case UpgradeID::POWER_DRAW:
-                if (gPowerArmed) { st = "NEXT x2"; sc = pal::c(255, 200, 60); }
-                else { st = "USED";    sc = pal::c(100, 100, 100); }
-                break;
-            default: break;
-            }
+            return top + boxH;
+            };
 
-            drawIcon(win, id, sf::Vector2f(PX + 5.f, ry + 2.f), 14.f, iconColor(id));
-            txt(UPGRADE_DEFS[idx].name, PX + 22.f, ry, 8.f, pal::c(225, 225, 235));
-
-            drawLevelDots(win, sf::Vector2f(PX + 22.f, ry + 14.f), cap, lvl, GOLDC, 0.8f);
-            if (!st.empty()) txt(st, PX + PW - 5.f, ry + 10.f, 7.f, sc, true);
-            if (frac >= 0.f) drawBar(PX + 5.f, ry + 19.f, PW - 10.f, frac, sc);
-        }
+        float nextY = UY;
+        if (!classic)   // classic mode has no abilities at all
+            nextY = drawSection(ownedActive, nextY, "ACTIVE  [" + keys::keyName(keys::get(Act::ACTIVE)) + "]", "none", pal::c(255, 200, 60)) + 8.f;
+        drawSection(ownedPassive, nextY, classic ? "UPGRADES" : "PASSIVE", classic ? "classic mode" : "none yet", pal::c(180, 180, 255));
     }
 
     // ── Upgrade badge (always visible): waiting level-ups + the [U] shortcut ──────
@@ -1034,8 +1085,7 @@ void Game::draw(sf::RenderWindow& win, sf::View gameView) {
             ui::text(win, font, str, x, y, px, col, align);
             };
 
-        // panel: grows a little and flashes when the count changes
-        const float grow = BADGE_POP_GROW * pop;
+        // panel: flashes when the count changes (it no longer grows)
         sf::Color fill = ready ? pal::c(60, 46, 8, 235) : pal::c(14, 18, 34, 225);
         if (pop > 0.f) {
             sf::Color flash = (gPendingDelta > 0) ? pal::c(255, 235, 120) : pal::c(200, 220, 255);
@@ -1044,8 +1094,8 @@ void Game::draw(sf::RenderWindow& win, sf::View gameView) {
                 static_cast<uint8_t>(fill.g + (flash.g - fill.g) * k),
                 static_cast<uint8_t>(fill.b + (flash.b - fill.b) * k), 240);
         }
-        sf::RectangleShape b(sf::Vector2f(r.size.x + grow * 2.f, r.size.y + grow * 2.f));
-        b.setPosition(sf::Vector2f(r.position.x - grow, r.position.y - grow));
+        sf::RectangleShape b(r.size);
+        b.setPosition(r.position);
         b.setFillColor(fill);
         b.setOutlineThickness(ready ? 2.5f : 1.f);
         b.setOutlineColor(ready ? sf::Color(GOLDB.r, GOLDB.g, GOLDB.b, static_cast<uint8_t>(140 + 115 * pulse))
@@ -1054,10 +1104,10 @@ void Game::draw(sf::RenderWindow& win, sf::View gameView) {
 
         const float cx = r.position.x, cy = r.position.y;
         if (ready) {
-            // big number, left; it pops when it changes
+            // big number, left (it changes colour when the count changes, but no longer swells)
             const std::string n = std::to_string(pendingUpgradeCount);
             sf::Text num(font, n, static_cast<unsigned int>(BADGE_NUM_SIZE * 4.f));
-            const float ns = 0.25f * (1.f + 0.4f * pop);
+            const float ns = 0.25f;
             num.setScale({ ns, ns });
             sf::FloatRect nb = num.getLocalBounds();
             num.setOrigin({ nb.position.x + nb.size.x * 0.5f, nb.position.y + nb.size.y * 0.5f });
@@ -1170,20 +1220,30 @@ void Game::draw(sf::RenderWindow& win, sf::View gameView) {
             T("UPGRADES TAKEN", RX, 72.f, 8.f, DIMC);
             line(RX, 84.f, RR - RX);
 
-            int listed = 0, hidden = 0;
+            // The active ability first, then the passives (each under its own small heading)
+            int listed = 0, hidden = 0, used = 0;
             const int MAX_ROWS = static_cast<int>((H - 40.f - 92.f) / 14.f);
             float uy = 92.f;
-            for (int i = 0; i < UPGRADE_COUNT; ++i) {
-                int n = upgradeCounts[i];
-                if (n <= 0) continue;
-                if (listed >= MAX_ROWS) { ++hidden; continue; }
-                int cap = UPGRADE_DEFS[i].cap;
-                if (resA > 0.6f) drawIcon(win, static_cast<UpgradeID>(i), sf::Vector2f(RX, uy - 1.f), 11.f, iconColor(static_cast<UpgradeID>(i)));
-                T(UPGRADE_DEFS[i].name, RX + 16.f, uy, 9.f, WHITEC);
-                if (cap == 0) T("x" + std::to_string(n), RR, uy, 9.f, GOLDC, 2);
-                else if (resA > 0.6f) drawLevelDots(win, sf::Vector2f(RR - static_cast<float>(cap) * 7.f, uy + 5.f), cap, n, GOLDC);
-                uy += 14.f;
-                ++listed;
+            for (int pass = 0; pass < 2; ++pass) {
+                const bool wantActive = (pass == 0);
+                bool headed = false;
+                for (int i = 0; i < UPGRADE_COUNT; ++i) {
+                    int n = upgradeCounts[i];
+                    if (n <= 0) continue;
+                    if (UPGRADE_DEFS[i].active != wantActive) continue;
+                    if (used + (headed ? 1 : 2) > MAX_ROWS) { ++hidden; continue; }   // a heading takes a row too
+                    if (!headed) {
+                        T(wantActive ? "ACTIVE" : "PASSIVE", RX, uy, 7.f, DIMC);
+                        uy += 14.f; ++used; headed = true;
+                    }
+                    int cap = UPGRADE_DEFS[i].cap;
+                    if (resA > 0.6f) drawIcon(win, static_cast<UpgradeID>(i), sf::Vector2f(RX, uy - 1.f), 11.f, iconColor(static_cast<UpgradeID>(i)));
+                    T(UPGRADE_DEFS[i].name, RX + 16.f, uy, 9.f, WHITEC);
+                    if (cap == 0) T("x" + std::to_string(n), RR, uy, 9.f, GOLDC, 2);
+                    else if (resA > 0.6f) drawLevelDots(win, sf::Vector2f(RR - static_cast<float>(cap) * 7.f, uy + 5.f), cap, n, GOLDC);
+                    uy += 14.f;
+                    ++used; ++listed;
+                }
             }
             if (listed == 0) T("nothing picked up", RX, uy, 9.f, DIMC);
             if (hidden > 0)  T("+" + std::to_string(hidden) + " more", RX, uy, 8.f, DIMC);
